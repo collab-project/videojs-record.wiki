@@ -30,7 +30,7 @@ Also include the `videojs.record.libvorbis.js` plugin:
 
 And use `libvorbis.js` for the `audioEngine` option.
 
-Check out the audio-only Ogg example ([demo](https://collab-project.github.io/videojs-record/examples/audio-only-ogg.html) / [source](https://github.com/collab-project/videojs-record/blob/master/examples/audio-only-ogg.html)).
+Check out the audio-only Ogg example ([demo](https://collab-project.github.io/videojs-record/examples/audio-only-ogg.html) / [source](https://github.com/collab-project/videojs-record/blob/master/examples/plugins/audio-only-ogg.html)).
 
 ### lamejs
 
@@ -48,7 +48,7 @@ Include the `videojs.record.lamejs.js` plugin:
 
 Enable lamejs by specifying the `lamejs` `audioEngine` and the `audioWorkerURL` options.
 
-Check out the audio-only MP3 example ([demo](https://collab-project.github.io/videojs-record/examples/audio-only-mp3.html) / [source](https://github.com/collab-project/videojs-record/blob/master/examples/audio-only-mp3.html)).
+Check out the audio-only MP3 example ([demo](https://collab-project.github.io/videojs-record/examples/audio-only-mp3.html) / [source](https://github.com/collab-project/videojs-record/blob/master/examples/plugins/audio-only-mp3.html)).
 
 ### opus-recorder
 
@@ -72,7 +72,7 @@ And include the `videojs.record.opus-recorder.js` plugin:
 
 And specify the `opus-recorder` `audioEngine` and `audioWorkerURL` options.
 
-Check out the audio-only Opus example ([demo](https://collab-project.github.io/videojs-record/examples/audio-only-opus.html) / [source](https://github.com/collab-project/videojs-record/blob/master/examples/audio-only-opus.html)).
+Check out the audio-only Opus example ([demo](https://collab-project.github.io/videojs-record/examples/audio-only-opus.html) / [source](https://github.com/collab-project/videojs-record/blob/master/examples/plugins/audio-only-opus.html)).
 
 ### recorder.js
 
@@ -95,4 +95,4 @@ And include the `videojs.record.recorderjs.js` plugin:
 
 And specify the `recorder.js` `audioEngine` option.
 
-Check out the audio-only recorder.js example ([demo](https://collab-project.github.io/videojs-record/examples/audio-only-recorderjs.html) / [source](https://github.com/collab-project/videojs-record/blob/master/examples/audio-only-recorderjs.html)).
+Check out the audio-only recorder.js example ([demo](https://collab-project.github.io/videojs-record/examples/audio-only-recorderjs.html) / [source](https://github.com/collab-project/videojs-record/blob/master/examples/plugins/audio-only-recorderjs.html)).
