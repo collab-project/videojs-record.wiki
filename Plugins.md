@@ -24,8 +24,8 @@ any other scripts:
 Also include the `videojs.record.libvorbis.js` plugin:
 
 ```html
-<script src="videojs.record.js"></script>
-<script src="videojs.record.libvorbis.js"></script>
+<script src="dist/videojs.record.js"></script>
+<script src="dist/plugins/videojs.record.libvorbis.js"></script>
 ```
 
 And use `libvorbis.js` for the `audioEngine` option.
@@ -42,8 +42,8 @@ audio-only.
 Include the `videojs.record.lamejs.js` plugin:
 
 ```html
-<script src="videojs.record.js"></script>
-<script src="videojs.record.lamejs.js"></script>
+<script src="dist/videojs.record.js"></script>
+<script src="dist/plugins/videojs.record.lamejs.js"></script>
 ```
 
 Enable lamejs by specifying the `lamejs` `audioEngine` and the `audioWorkerURL` options.
@@ -66,8 +66,8 @@ any other scripts:
 And include the `videojs.record.opus-recorder.js` plugin:
 
 ```html
-<script src="videojs.record.js"></script>
-<script src="videojs.record.opus-recorder.js"></script>
+<script src="dist/videojs.record.js"></script>
+<script src="dist/plugins/videojs.record.opus-recorder.js"></script>
 ```
 
 And specify the `opus-recorder` `audioEngine` and `audioWorkerURL` options.
@@ -89,8 +89,8 @@ Include the recorder.js library (instead of RecordRTC.js) on the page:
 And include the `videojs.record.recorderjs.js` plugin:
 
 ```html
-<script src="videojs.record.js"></script>
-<script src="videojs.record.recorderjs.js"></script>
+<script src="dist/videojs.record.js"></script>
+<script src="dist/plugins/videojs.record.recorderjs.js"></script>
 ```
 
 And specify the `recorder.js` `audioEngine` option.
