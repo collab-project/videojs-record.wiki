@@ -4,4 +4,3 @@ Contents
 --------
 
 - [[Plugins]] - Support for third-party audio libraries
-- [[Browserify]] - How to use videojs-record with Browserify
