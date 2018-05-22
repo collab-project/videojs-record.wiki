@@ -114,7 +114,7 @@ import Wavesurfer from 'videojs-wavesurfer/dist/videojs.wavesurfer.js';
 import Record from '../node_modules/videojs-record/dist/videojs.record.js';
 
 var player;
-const vidId = 'myVideo';
+const elementId = 'myVideo';
 const playerOptions = {
     controls: true,
     autoplay: false,
@@ -138,8 +138,8 @@ const playerOptions = {
 // wait till DOM is ready
 document.addEventListener('DOMContentLoaded', function() {
     // create player
-    player = videojs(vidId, playerOptions, function() {
-        console.log('player ready! id:', vidId);
+    player = videojs(elementId, playerOptions, function() {
+        console.log('player ready! id:', elementId);
     });
 });
 ```
