@@ -101,6 +101,15 @@ Next create `src/app.js`:
 import videojs from 'video.js';
 import 'webrtc-adapter';
 
+/*
+// these imports are only needed when you're using audio-only
+
+import WaveSurfer from 'wavesurfer.js';
+import MicrophonePlugin from 'wavesurfer.js/dist/plugin/wavesurfer.microphone.js';
+WaveSurfer.microphone = MicrophonePlugin;
+import Wavesurfer from 'videojs-wavesurfer/dist/videojs.wavesurfer.js';
+*/
+
 // register plugin
 import Record from '../node_modules/videojs-record/dist/videojs.record.js';
 
