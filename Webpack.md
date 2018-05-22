@@ -51,7 +51,7 @@ module.exports = {
     plugins: [
         new webpack.ProvidePlugin({
             videojs: 'video.js/dist/video.cjs.js',
-            RecordRTC: 'recordrtc',
+            RecordRTC: 'recordrtc'
         })
     ]
 };
@@ -136,7 +136,7 @@ document.addEventListener('DOMContentLoaded', function() {
 Run example
 -----------
 
-Start the webpack devserver:
+Start the webpack-dev-server:
 
 ```
 ./node_modules/.bin/webpack-dev-server --mode=development
