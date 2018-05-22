@@ -102,8 +102,8 @@ import videojs from 'video.js';
 import 'webrtc-adapter';
 
 /*
-// these imports are only needed when you're using audio-only
-
+// this is only needed when you're recording audio-only using the
+// videojs-wavesurfer plugin
 import WaveSurfer from 'wavesurfer.js';
 import MicrophonePlugin from 'wavesurfer.js/dist/plugin/wavesurfer.microphone.js';
 WaveSurfer.microphone = MicrophonePlugin;
