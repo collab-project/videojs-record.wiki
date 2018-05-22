@@ -45,7 +45,8 @@ module.exports = {
     },
     resolve: {
         alias: {
-            videojs: 'video.js'
+            videojs: 'video.js',
+            WaveSurfer: 'wavesurfer.js'
         }
     },
     plugins: [
