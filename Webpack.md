@@ -74,6 +74,7 @@ And create `src/index.html` containing:
   <head>
       <meta charset="utf-8">
       <title>Webpack example</title>
+
       <link href="/node_modules/video.js/dist/video-js.min.css" rel="stylesheet">
       <link href="/node_modules/videojs-record/dist/css/videojs.record.css" rel="stylesheet">
 
