@@ -112,7 +112,7 @@ import Wavesurfer from 'videojs-wavesurfer/dist/videojs.wavesurfer.js';
 */
 
 // register videojs-record plugin with this import
-import Record from '../node_modules/videojs-record/dist/videojs.record.js';
+import Record from 'videojs-record/dist/videojs.record.js';
 
 var player;
 const elementId = 'myVideo';
