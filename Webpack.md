@@ -14,7 +14,7 @@ mkdir webpack-test
 cd webpack-test
 ```
 
-Now install webpack and videojs-record using npm:
+Now install `webpack` and `videojs-record` using npm:
 ```
 npm install -D webpack webpack-dev-server webpack-cli
 npm install videojs-record
@@ -23,24 +23,25 @@ npm install videojs-record
 Webpack config
 --------------
 
-Create the webpack config file called `webpack.config.js`:
+Create a webpack configuration file called `webpack.config.js`:
 
 ```javascript
 const path = require('path');
 const webpack = require('webpack');
+const basePath = path.resolve(__dirname);
 
 module.exports = {
-    context: path.resolve(__dirname, 'src'),
+    context: path.join(basePath, 'src'),
     entry: {
         app: './app.js'
     },
     output: {
-        path: path.resolve(__dirname, 'dist'),
+        path: path.join(basePath, 'dist'),
         filename: '[name].bundle.js',
         publicPath: '/dist'
     },
     devServer: {
-        contentBase: path.resolve(__dirname),
+        contentBase: basePath,
         watchContentBase: true
     },
     resolve: {
@@ -73,7 +74,7 @@ And create `src/index.html` containing:
 <html lang="en">
   <head>
       <meta charset="utf-8">
-      <title>Webpack example</title>
+      <title>Webpack videojs-record example</title>
 
       <link href="/node_modules/video.js/dist/video-js.min.css" rel="stylesheet">
       <link href="/node_modules/videojs-record/dist/css/videojs.record.css" rel="stylesheet">
@@ -95,7 +96,7 @@ And create `src/index.html` containing:
 </html>
 ```
 
-Next create `src/app.js`:
+Create `src/app.js`:
 
 ```javascript
 import videojs from 'video.js';
@@ -110,7 +111,7 @@ WaveSurfer.microphone = MicrophonePlugin;
 import Wavesurfer from 'videojs-wavesurfer/dist/videojs.wavesurfer.js';
 */
 
-// register plugin
+// register videojs-record plugin with this import
 import Record from '../node_modules/videojs-record/dist/videojs.record.js';
 
 var player;
@@ -126,7 +127,7 @@ const playerOptions = {
         volumePanel: false
     },
     plugins: {
-        // enable videojs-record plugin
+        // configure videojs-record plugin
         record: {
             audio: false,
             video: true,
@@ -147,7 +148,7 @@ document.addEventListener('DOMContentLoaded', function() {
 Run example
 -----------
 
-Start the webpack-dev-server:
+Start the webpack development server:
 
 ```
 ./node_modules/.bin/webpack-dev-server --mode=development
