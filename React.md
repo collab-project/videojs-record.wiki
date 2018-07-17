@@ -153,25 +153,25 @@ npm run eject
 
 And adjust the webpack config. Edit `config/webpack.config.dev.js`:
 
-- add following to `plugins` array at bottom of file:
+- add following to `plugins` array at the bottom of the file:
 
 ```javascript
 new webpack.ProvidePlugin({
       videojs: 'video.js/dist/video.cjs.js',
       RecordRTC: 'recordrtc'
-    }),
+}),
 ```
 - the `alias` section should look like this:
 
 ```javascript
 alias: {
-      videojs: 'video.js',
-      WaveSurfer: 'wavesurfer.js',
+    videojs: 'video.js',
+    WaveSurfer: 'wavesurfer.js',
 
-      // Support React Native Web
-      // https://www.smashingmagazine.com/2016/08/a-glimpse-into-the-future-with-react-native-for-web/
-      'react-native': 'react-native-web',
-    },
+    // Support React Native Web
+    // https://www.smashingmagazine.com/2016/08/a-glimpse-into-the-future-with-react-native-for-web/
+    'react-native': 'react-native-web',
+},
 ```
 
 Now run `npm start` and it should work!
