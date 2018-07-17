@@ -55,10 +55,8 @@ import RecordRTC from 'recordrtc';
 /*
 // this is only needed when you're recording audio-only using the
 // videojs-wavesurfer plugin
-
 import WaveSurfer from 'wavesurfer.js';
 import MicrophonePlugin from 'wavesurfer.js/dist/plugin/wavesurfer.microphone.js';
-WaveSurfer.microphone = MicrophonePlugin;
 
 // register videojs-wavesurfer plugin
 import Wavesurfer from 'videojs-wavesurfer/dist/videojs.wavesurfer.js';
