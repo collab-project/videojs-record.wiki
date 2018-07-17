@@ -145,7 +145,7 @@ Add this to `src/index.css`:
 }
 ```
 
-Now eject the app:
+Now eject the app (once):
 
 ```
 npm run eject
