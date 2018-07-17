@@ -9,8 +9,11 @@ Installing react, react-dom, and react-scripts...
 ...
 ```
 
+Install videojs-record:
+
 ```
 cd my-app
+npm install --save videojs-record
 ```
 
 Edit `src/index.js`:
