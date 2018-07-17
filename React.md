@@ -50,7 +50,7 @@ import './App.css';
 import 'video.js/dist/video-js.css';
 import 'videojs-record/dist/css/videojs.record.css';
 
-import videojs from 'video.js/dist/video.cjs.js';
+import videojs from 'video.js';
 import 'webrtc-adapter';
 import RecordRTC from 'recordrtc';
 
@@ -68,7 +68,7 @@ import Wavesurfer from 'videojs-wavesurfer/dist/videojs.wavesurfer.js';
 
 // register videojs-record plugin with this import
 // eslint-disable-next-line
-import Record from 'videojs-record/dist/videojs.record.min.js';
+import Record from 'videojs-record/dist/videojs.record.js';
 
 
 class App extends Component {
