@@ -1,12 +1,7 @@
+Create an example application called `my-app`:
+
 ```
-$ npx create-react-app my-app
-npx: installed 67 in 11.182s
-
-Creating a new React app in /private/tmp/react-test/my-app.
-
-Installing packages. This might take a couple of minutes.
-Installing react, react-dom, and react-scripts...
-...
+npx create-react-app my-app
 ```
 
 Install videojs-record:
