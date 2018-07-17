@@ -1,3 +1,5 @@
+This page shows how to get started with React and videojs-record using the [create-react-app](https://github.com/facebook/create-react-app).
+
 Create an example application called `my-app`:
 
 ```
