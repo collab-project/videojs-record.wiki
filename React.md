@@ -104,7 +104,7 @@ class App extends Component {
 export default App;
 ```
 
-Edit `src/index.html`:
+Edit `public/index.html`:
 
 ```html
 <!DOCTYPE html>
