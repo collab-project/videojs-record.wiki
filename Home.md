@@ -4,5 +4,5 @@ Contents
 --------
 
 - [[Plugins]] - Support for third-party audio libraries
-- [[Webpack]] - Using webpack and videojs-record
 - [[React]] - Using React with videojs-record
+- [[Webpack]] - Using webpack and videojs-record
