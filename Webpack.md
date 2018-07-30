@@ -99,19 +99,20 @@ And create `src/index.html` containing:
 Create `src/app.js`:
 
 ```javascript
+/* eslint-disable */
 import videojs from 'video.js';
 import 'webrtc-adapter';
 
 /*
-// this is only needed when you're recording audio-only using the
-// videojs-wavesurfer plugin
-
+// the following imports are only needed when you're recording
+// audio-only using the videojs-wavesurfer plugin
 import WaveSurfer from 'wavesurfer.js';
 import MicrophonePlugin from 'wavesurfer.js/dist/plugin/wavesurfer.microphone.js';
 WaveSurfer.microphone = MicrophonePlugin;
 
 // register videojs-wavesurfer plugin
 import Wavesurfer from 'videojs-wavesurfer/dist/videojs.wavesurfer.js';
+import 'videojs-wavesurfer/dist/css/videojs.wavesurfer.css';
 */
 
 // register videojs-record plugin with this import
