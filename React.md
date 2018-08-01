@@ -37,7 +37,7 @@ const videoJsOptions = {
     }
 };
 
-ReactDOM.render(<App  { ...videoJsOptions }/>, document.getElementById('root'));
+ReactDOM.render(<App { ...videoJsOptions }/>, document.getElementById('root'));
 registerServiceWorker();
 ```
 
