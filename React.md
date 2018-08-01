@@ -1,5 +1,7 @@
 This page shows how to get started with React and videojs-record using the [create-react-app](https://github.com/facebook/create-react-app).
 
+## Installation
+
 Create an example application called `my-app`:
 
 ```
@@ -12,6 +14,8 @@ Install videojs-record:
 cd my-app
 npm install --save videojs-record
 ```
+
+## Application
 
 Edit `src/index.js`:
 
@@ -125,6 +129,8 @@ Add this to `src/index.css`:
 }
 ```
 
+## Webpack configuration
+
 Now eject the app (once):
 
 ```
@@ -154,4 +160,6 @@ alias: {
 },
 ```
 
-Now run `npm start` and it should work!
+## Run
+
+Now run `npm start` and visit http://localhost:3000 to try the example application.
