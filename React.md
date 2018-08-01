@@ -33,7 +33,16 @@ const videoJsOptions = {
             video: true,
             maxLength: 10,
             debug: true
-        }
+        }/* following only needed when recording audio-only
+        wavesurfer: {
+            src: 'live',
+            waveColor: "#36393b",
+            progressColor: "black",
+            debug: true,
+            cursorWidth: 1,
+            msDisplayMax: 20,
+            hideScrollbar: true
+        }*/
     }
 };
 
