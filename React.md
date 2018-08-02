@@ -32,12 +32,8 @@ const videoJsOptions = {
     height: 240,
     fluid: false,
     plugins: {
-        record: {
-            audio: true,
-            video: true,
-            maxLength: 10,
-            debug: true
-        }/* following only needed when recording audio-only
+        /*
+        // wavesurfer section is only needed when recording audio-only
         wavesurfer: {
             src: 'live',
             waveColor: "#36393b",
@@ -46,7 +42,14 @@ const videoJsOptions = {
             cursorWidth: 1,
             msDisplayMax: 20,
             hideScrollbar: true
-        }*/
+        },
+        */
+        record: {
+            audio: true,
+            video: true,
+            maxLength: 10,
+            debug: true
+        }
     }
 };
 
