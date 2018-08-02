@@ -150,7 +150,7 @@ Add this to `src/index.css`:
 
 ## Webpack configuration
 
-Now eject the app (once):
+Eject the app (once):
 
 ```
 npm run eject
