@@ -88,7 +88,7 @@ import Record from 'videojs-record/dist/videojs.record.js';
 class App extends Component {
     componentDidMount() {
         // instantiate Video.js
-        this.player = videojs(this.videoNode, this.props, function onPlayerReady() {
+        this.player = videojs(this.videoNode, this.props, () => {
             // print version information at startup
             var msg = 'Using video.js ' + videojs.VERSION +
                 ' with videojs-record ' + videojs.getPluginVersion('record') +
@@ -96,8 +96,25 @@ class App extends Component {
             videojs.log(msg);
         });
 
+        // device is ready
+        this.player.on('deviceReady', () => {
+            console.log('device is ready!');
+        });
+
+        // user clicked the record button and started recording
+        this.player.on('startRecord', () => {
+            console.log('started recording!');
+        });
+
+        // user completed recording and stream is available
+        this.player.on('finishRecord', () => {
+            // recordedData is a blob object containing the recorded data that
+            // can be downloaded by the user, stored on server etc.
+            console.log('finished recording: ', this.player.recordedData);
+        });
+
         // error handling
-        this.player.on('error', function (error) {
+        this.player.on('error', (error) => {
             console.warn(error);
         });
     }
@@ -111,7 +128,7 @@ class App extends Component {
     render() {
         return (
         <div data-vjs-player>
-            <video id="myVideo" ref={node => this.videoNode = node} className="video-js"></video>
+            <video id="myVideo" ref={node => this.videoNode = node} className="video-js vjs-default-skin"></video>
         </div>
         );
     }
@@ -137,9 +154,9 @@ Now eject the app (once):
 npm run eject
 ```
 
-And adjust the webpack config. Edit `config/webpack.config.dev.js`:
+Now adjust the webpack config: edit `config/webpack.config.dev.js`:
 
-- add following to `plugins` array at the bottom of the file:
+- add the following to the `plugins` array at the bottom of the file:
 
 ```javascript
 new webpack.ProvidePlugin({
