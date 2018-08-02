@@ -84,7 +84,6 @@ import Wavesurfer from 'videojs-wavesurfer/dist/videojs.wavesurfer.js';
 */
 
 // register videojs-record plugin with this import
-// eslint-disable-next-line
 import Record from 'videojs-record/dist/videojs.record.js';
 
 
