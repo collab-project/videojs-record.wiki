@@ -1,4 +1,4 @@
-This page shows how to get started with React and videojs-record using the [create-react-app](https://github.com/facebook/create-react-app).
+This page shows how to get started with [React](https://reactjs.org) and videojs-record using the [create-react-app](https://github.com/facebook/create-react-app).
 
 ## Installation
 
