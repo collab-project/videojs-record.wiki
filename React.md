@@ -92,10 +92,10 @@ class App extends Component {
         // instantiate Video.js
         this.player = videojs(this.videoNode, this.props, () => {
             // print version information at startup
-            var msg = 'Using video.js ' + videojs.VERSION +
+            var version_info = 'Using video.js ' + videojs.VERSION +
                 ' with videojs-record ' + videojs.getPluginVersion('record') +
                 ' and recordrtc ' + RecordRTC.version;
-            videojs.log(msg);
+            videojs.log(version_info);
         });
 
         // device is ready
