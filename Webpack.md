@@ -1,7 +1,7 @@
 Webpack
 =======
 
-This document describes how to setup webpack with videojs-record.
+This document describes how to setup [webpack](https://github.com/webpack/webpack) with videojs-record.
 
 Setup
 -----
