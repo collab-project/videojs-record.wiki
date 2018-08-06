@@ -2,10 +2,10 @@ This page shows how to get started with [React](https://reactjs.org) and videojs
 
 ## Installation
 
-Create an example application called `my-app`:
+Create an example application called `record-app`:
 
 ```
-npx create-react-app my-app
+npx create-react-app record-app
 ```
 
 Install videojs-record:
