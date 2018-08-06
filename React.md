@@ -11,7 +11,7 @@ npx create-react-app record-app
 Install videojs-record:
 
 ```
-cd my-app
+cd record-app
 npm install --save videojs-record
 ```
 
