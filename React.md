@@ -163,7 +163,8 @@ Now adjust the webpack config: edit `config/webpack.config.dev.js`:
 ```javascript
 new webpack.ProvidePlugin({
       videojs: 'video.js/dist/video.cjs.js',
-      RecordRTC: 'recordrtc'
+      RecordRTC: 'recordrtc',
+      MediaStreamRecorder: ['recordrtc', 'MediaStreamRecorder']
 }),
 ```
 - the `alias` section should look like this:
