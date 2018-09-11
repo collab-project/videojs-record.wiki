@@ -1,7 +1,7 @@
 Webpack
 =======
 
-This document describes how to setup [webpack](https://github.com/webpack/webpack) with videojs-record.
+This document describes how to setup [Webpack](https://github.com/webpack/webpack) with videojs-record.
 
 Setup
 -----
@@ -14,7 +14,7 @@ mkdir webpack-test
 cd webpack-test
 ```
 
-Now install `webpack` and `videojs-record` using npm:
+Now install Webpack and videojs-record using npm:
 ```
 npm install webpack webpack-dev-server webpack-cli
 npm install videojs-record
@@ -23,7 +23,7 @@ npm install videojs-record
 Webpack config
 --------------
 
-Create a webpack configuration file called `webpack.config.js`:
+Create a Webpack configuration file called `webpack.config.js`:
 
 ```javascript
 const path = require('path');
@@ -175,7 +175,7 @@ document.addEventListener('DOMContentLoaded', function() {
 Run example
 -----------
 
-Start the webpack development server:
+Start the Webpack development server:
 
 ```
 ./node_modules/.bin/webpack-dev-server --mode=development
