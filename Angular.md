@@ -71,9 +71,12 @@ import {
   Input
 } from '@angular/core';
 
-//declare function video.js(id: any, options: any, ready:any): any;
-
 import videojs from 'video.js';
+import * as adapter from 'webrtc-adapter/out/adapter_no_global.js';
+import RecordRTC from 'recordrtc';
+
+// register videojs-record plugin with this import
+import Record from 'videojs-record/dist/videojs.record.js';
 
 @Component({
   selector: 'videojs',
@@ -83,61 +86,73 @@ import videojs from 'video.js';
 
 export class VideoJSComponent implements OnInit, OnDestroy {
 
-  // reference to the element itself, we use this to access events and methods
+  // reference to the element itself: used to access events and methods
   private _elementRef: ElementRef
 
   // index to create unique ID for component
   @Input() idx: string;
-  
-  // video asset url
-  @Input() url: any;
+
+  // player config
+  @Input() config: any;
 
   // declare player var
   private player: any; 
 
   // constructor initializes our declared vars
   constructor(elementRef: ElementRef) {
-    this.url = false;
+    this.config = false;
     this.player = false;
   }
 
-  ngOnInit() { }
+  ngOnInit() {}
 
   // use ngAfterViewInit to make sure we initialize the videojs element
   // after the component template itself has been rendered
   ngAfterViewInit() {
-    
     // ID with which to access the template's video element
     let el = 'video_' + this.idx;
-    
+
     // setup the player via the unique element ID
-    this.player = videojs(document.getElementById(el), {}, function() {
-      
+    this.player = videojs(document.getElementById(el), this.config, function() {
       // Store the video object
       var myPlayer = this, id = myPlayer.id();
-      
-      // Make up an aspect ratio
-      var aspectRatio = 264/640;
-      
-      // internal method to handle a window resize event to adjust the video player
-      function resizeVideoJS(){
-        var width = document.getElementById(id).parentElement.offsetWidth;
-        myPlayer.width(width);
-        myPlayer.height( width * aspectRatio );
-      }
-      
-      // Initialize resizeVideoJS()
-      resizeVideoJS();
-      
-      // Then on resize call resizeVideoJS()
-      window.onresize = resizeVideoJS;
+
+      // print version information at startup
+      var msg = 'Using video.js ' + videojs.VERSION +
+        ' with videojs-record ' + videojs.getPluginVersion('record') +
+        ' and recordrtc ' + RecordRTC.version;
+      videojs.log(msg);
+    });
+
+    // device is ready
+    this.player.on('deviceReady', () => {
+      console.log('device is ready!');
+    });
+
+    // user clicked the record button and started recording
+    this.player.on('startRecord', () => {
+      console.log('started recording!');
+    });
+
+    // user completed recording and stream is available
+    this.player.on('finishRecord', () => {
+      // recordedData is a blob object containing the recorded data that
+      // can be downloaded by the user, stored on server etc.
+      console.log('finished recording: ', this.player.recordedData);
+    });
+
+    // error handling
+    this.player.on('error', (error) => {
+      console.warn(error);
     });
   }
 
   // use ngOnDestroy to detach event handlers and remove the player
   ngOnDestroy() {
-    this.player.destroy();
-    this.player = false;
+    if (this.player) {
+      this.player.dispose();
+      this.player = false;
+    }
   }
 
 }
@@ -146,12 +161,7 @@ export class VideoJSComponent implements OnInit, OnDestroy {
 Create `src/app/videojs.component.html`:
 
 ```html
-<video *ngIf="url" id="video_{{idx}}"
-  class="video-js vjs-default-skin vjs-big-play-centered vjs-16-9"
-  controls preload="auto"  width="640" height="264">
-
-  <source [src]="url" type="video/mp4" />
-</video>
+<video id="video_{{idx}}" class="video-js vjs-default-skin"></video>
 ```
 
 Create `src/app/videojs.component.css`:
@@ -170,7 +180,7 @@ Replace `src/app/app.component.html` with the following:
   <h1>
     Welcome to {{ title }}!
   </h1>
-  <videojs *ngFor="let video of videos; let idx = index" [idx]="idx" [url]="video"></videojs>
+  <videojs [idx]="1" [config]="recordConfig"></videojs>
 </div>
 ```
 
@@ -187,8 +197,27 @@ import { Component } from '@angular/core';
 export class AppComponent {
   title = 'angular-record-app';
 
-  // array of video elements
-  public videos = ['http://vjs.zencdn.net/v/oceans.mp4'];
+  // video.js configuration
+  public recordConfig = {
+    controls: true,
+    autoplay: false,
+    fluid: false,
+    loop: false,
+    width: 320,
+    height: 240,
+    controlBar: {
+      volumePanel: false
+    },
+    plugins: {
+      // configure videojs-record plugin
+      record: {
+        audio: false,
+        video: true,
+        debug: true
+      }
+    }
+  };
+
 }
 ```
 
