@@ -103,6 +103,7 @@ Create `src/app.js`:
 /* eslint-disable */
 import videojs from 'video.js';
 import 'webrtc-adapter';
+import RecordRTC from 'recordrtc';
 
 /*
 // the following imports are only needed when you're recording
