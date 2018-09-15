@@ -73,7 +73,7 @@ import {
 
 //declare function video.js(id: any, options: any, ready:any): any;
 
-import videojs from 'video.js'
+import videojs from 'video.js';
 
 @Component({
   selector: 'videojs',
@@ -134,6 +134,12 @@ export class VideoJSComponent implements OnInit, OnDestroy {
     });
   }
 
+  // use ngOnDestroy to detach event handlers and remove the player
+  ngOnDestroy() {
+    this.player.destroy();
+    this.player = false;
+  }
+
 }
 ```
 
@@ -166,6 +172,35 @@ Replace `src/app/app.component.html` with the following:
   </h1>
   <videojs *ngFor="let video of videos; let idx = index" [idx]="idx" [url]="video"></videojs>
 </div>
+```
+
+Replace `src/app/app.component.ts` with the following:
+
+```javascript
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css']
+})
+export class AppComponent {
+  title = 'angular-record-app';
+
+  // array of video elements
+  public videos = ['http://vjs.zencdn.net/v/oceans.mp4'];
+}
+```
+
+And finally, include the library styles in `angular.json`. Add them to
+the `styles` list of the `angular-record-app` section:
+
+```json
+"styles": [
+  "src/styles.css",
+  "node_modules/video.js/dist/video-js.min.css",
+  "node_modules/videojs-record/dist/css/videojs.record.min.css"
+]
 ```
 
 Run example
