@@ -1,64 +1,35 @@
 Angular
 =======
 
-***
+This document describes how to setup [Angular](https://angular.io) (version 6 or newer) with videojs-record.
 
-**WORK IN PROGRESS** (see [#274](https://github.com/collab-project/videojs-record/issues/274))
+Installation
+------------
 
-***
+This tutorial uses the [Angular starter kit](https://github.com/gdi2290/angular-starter) to quickly setup an Angular development environment.
 
-This document describes how to setup [Angular](https://angular.io) with videojs-record.
-
-Setup
------
-
-Install Angular CLI globally:
+Clone the starter kit using Git:
 
 ```
-npm install -g @angular/cli
+git clone --depth 1 https://github.com/gdi2290/angular-starter.git
 ```
 
-Now create a Angular project in a new directory (`/tmp/angular-record-app` in this case):
+Change to the repository directory and install the dependencies:
 
 ```
-cd /tmp
-ng new angular-record-app
+cd angular-starter
+npm install
 ```
 
-The Angular CLI installs the necessary npm packages, creates the project files, and populates the project with a simple default app. This can take some time.
+The Angular starter kit installs the necessary npm packages, creates the project files, and populates the project with a simple default app. This can take some time.
 
-Now install `videojs-record` and `@types/video.js` using npm:
+Finally, install `videojs-record` and `@types/video.js` using npm:
 ```
-cd angular-record-app
 npm install --save videojs-record @types/video.js
 ```
 
 Sample project
 --------------
-
-Replace `src/app/app.module.ts` with the following:
-
-```javascript
-import { BrowserModule } from '@angular/platform-browser';
-import { NgModule } from '@angular/core';
-
-import { AppComponent } from './app.component';
-
-import { VideoJSComponent } from './videojs.component';
-
-@NgModule({
-  declarations: [
-    AppComponent,
-    VideoJSComponent
-  ],
-  imports: [
-    BrowserModule
-  ],
-  providers: [],
-  bootstrap: [AppComponent]
-})
-export class AppModule { }
-```
 
 Create `src/app/videojs.component.ts`:
 
@@ -73,10 +44,10 @@ import {
 
 import videojs from 'video.js';
 import * as adapter from 'webrtc-adapter/out/adapter_no_global.js';
-import RecordRTC from 'recordrtc';
+import * as RecordRTC from 'recordrtc';
 
 // register videojs-record plugin with this import
-import Record from 'videojs-record/dist/videojs.record.js';
+import * as Record from 'videojs-record/dist/videojs.record.js';
 
 @Component({
   selector: 'videojs',
@@ -92,16 +63,37 @@ export class VideoJSComponent implements OnInit, OnDestroy {
   // index to create unique ID for component
   @Input() idx: string;
 
-  // player config
-  @Input() config: any;
-
-  // declare player var
+  private config: any;
   private player: any; 
+  private plugin: any;
 
   // constructor initializes our declared vars
   constructor(elementRef: ElementRef) {
-    this.config = false;
     this.player = false;
+
+    // save reference to plugin (so it initializes)
+    this.plugin = Record;
+
+    // video.js configuration
+    this.config = {
+      controls: true,
+      autoplay: false,
+      fluid: false,
+      loop: false,
+      width: 320,
+      height: 240,
+      controlBar: {
+        volumePanel: false
+      },
+      plugins: {
+        // configure videojs-record plugin
+        record: {
+          audio: false,
+          video: true,
+          debug: true
+        }
+      }
+    };
   }
 
   ngOnInit() {}
@@ -113,9 +105,8 @@ export class VideoJSComponent implements OnInit, OnDestroy {
     let el = 'video_' + this.idx;
 
     // setup the player via the unique element ID
-    this.player = videojs(document.getElementById(el), this.config, function() {
-      // Store the video object
-      var myPlayer = this, id = myPlayer.id();
+    this.player = videojs(document.getElementById(el), this.config, () => {
+      console.log('player ready! id:', el);
 
       // print version information at startup
       var msg = 'Using video.js ' + videojs.VERSION +
@@ -168,77 +159,84 @@ Create `src/app/videojs.component.css`:
 
 ```css
 /* change player background color */
-#myVideo {
-  background-color: #1a535c;
+.video-js video {
+  background-color: #42f489;
 }
 ```
 
-Replace `src/app/app.component.html` with the following:
-
-```html
-<div style="text-align:center">
-  <h1>
-    Welcome to {{ title }}!
-  </h1>
-  <videojs [idx]="1" [config]="recordConfig"></videojs>
-</div>
-```
-
-Replace `src/app/app.component.ts` with the following:
+Add a `VideoJSComponent` import in `src/app/app.module.ts`:
 
 ```javascript
-import { Component } from '@angular/core';
+import { VideoJSComponent } from './videojs.component';
+```
+And then add `VideoJSComponent` to the `@NgModule` `declarations`:
 
-@Component({
-  selector: 'app-root',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.css']
-})
-export class AppComponent {
-  title = 'angular-record-app';
+```javascript
+@NgModule({
+  bootstrap: [ AppComponent ],
+  declarations: [
+    AppComponent,
+    AboutComponent,
+    HomeComponent,
+    NoContentComponent,
+    XLargeDirective,
+    VideoJSComponent
+  ],
+```
 
-  // video.js configuration
-  public recordConfig = {
-    controls: true,
-    autoplay: false,
-    fluid: false,
-    loop: false,
-    width: 320,
-    height: 240,
-    controlBar: {
-      volumePanel: false
-    },
-    plugins: {
-      // configure videojs-record plugin
-      record: {
-        audio: false,
-        video: true,
-        debug: true
-      }
-    }
-  };
+Import the extra required stylesheets in `src/styles.scss`:
 
+```css
+@import '~video.js/dist/video-js.css';
+/*
+videojs.wavesurfer.css is only required when recording audio-only:
+@import '~videojs-wavesurfer/dist/css/videojs.wavesurfer.css';
+*/
+@import '~videojs-record/dist/css/videojs.record.css';
+```
+
+And finally, add the component to the template in `src/app/app.component.ts`:
+
+```html
+<videojs [idx]="1"></videojs>
+```
+
+Webpack config
+--------------
+
+Add a `ProvidePlugin` import at the top of `config/webpack.common.js`:
+
+```javascript
+const ProvidePlugin = require('webpack/lib/ProvidePlugin');
+```
+
+And change the `alias` definition in the `resolve` section to:
+
+```javascript
+alias: {
+    videojs: 'video.js',
+    WaveSurfer: 'wavesurfer.js'
 }
 ```
 
-And finally, include the library styles in `angular.json`. Add them to
-the `styles` list of the `angular-record-app` section:
+Finally, add the `ProvidePlugin` to the `plugins` section at the bottom of the file:
 
-```json
-"styles": [
-  "src/styles.css",
-  "node_modules/video.js/dist/video-js.min.css",
-  "node_modules/videojs-record/dist/css/videojs.record.min.css"
-]
+```javascript
+plugins: [
+  new ProvidePlugin({
+    videojs: 'video.js/dist/video.cjs.js',
+    RecordRTC: 'recordrtc',
+    MediaStreamRecorder: ['recordrtc', 'MediaStreamRecorder']
+  }),
 ```
 
 Run example
 -----------
 
-Start the Angular development server:
+Start the development server:
 
 ```
-ng serve
+npm start
 ```
 
-And open http://localhost:4200/ in a browser.
+And open http://localhost:3000/ in a browser.
