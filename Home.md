@@ -7,3 +7,4 @@ Contents
 - [[React]] - Using React and videojs-record
 - [[Webpack]] - Using Webpack and videojs-record
 - [[Angular]] - Using Angular and videojs-record
+- [[Browser support]] - Browser compatibility
