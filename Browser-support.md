@@ -43,7 +43,7 @@ npm install caniuse-api table log-symbols
 Usage
 -----
 
-Now copy the script below into a new file, e.g. `browser-support.js` and run it to generate the report:
+Now copy the script below into a new file, e.g. `browser-support.js` and run that file with node.js to generate and display the report in the console:
 
 ```
 node browser-support.js
@@ -60,9 +60,10 @@ const logSymbols = require('log-symbols');
 // query caniuse for supported API's
 let mediaRecorder_support = caniuse.getSupport('mediarecorder');
 let getUserMedia_support = caniuse.getSupport('stream');
+let webAudio_support = caniuse.getSupport('audio-api');
 
 // table headers
-let data = [['Browser', 'getUserMedia', 'MediaRecorder']];
+let data = [['Browser', 'getUserMedia', 'MediaRecorder', 'WebAudio']];
 
 // browser mapping
 let browsers = {
@@ -71,7 +72,6 @@ let browsers = {
     'firefox': 'Firefox Desktop',
     'and_ff': 'Android Firefox',
     'edge': 'Edge',
-    'ie': 'Internet Explorer',
     'ios_saf': 'iOS Safari',
     'safari': 'Safari Desktop',
     'op_mob': 'Opera Mobile',
@@ -93,8 +93,9 @@ for (index=0; index < keys.length; index++) {
     browserName = browsers[browserId];
     mrSupport = checkSupport(mediaRecorder_support[browserId]);
     gumSupport = checkSupport(getUserMedia_support[browserId]);
+    waSupport = checkSupport(webAudio_support[browserId]);
 
-    data.push([browserName, gumSupport, mrSupport]);
+    data.push([browserName, gumSupport, mrSupport, waSupport]);
 };
 
 // render table
