@@ -34,9 +34,7 @@ The report is generated using data pulled from https://caniuse.com.
 Installation
 ------------
 
-Clone the videojs-record repository and install the dependencies with npm.
-
-Next, install some additional packages:
+Install the dependencies with npm:
 
 ```
 npm install caniuse-api table log-symbols
