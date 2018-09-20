@@ -197,7 +197,7 @@ videojs.wavesurfer.css is only required when recording audio-only:
 
 And finally, add the component to the template in `src/app/app.component.ts`:
 
-```html
+```
 <videojs [idx]="1"></videojs>
 ```
 
