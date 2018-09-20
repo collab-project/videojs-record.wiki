@@ -1,6 +1,3 @@
-Vue.js
-======
-
 This page shows how to get started with [Vue.js](https://vuejs.org/) and videojs-record.
 
 Installation
