@@ -31,7 +31,7 @@ npm install --save videojs-record @types/video.js
 Sample project
 --------------
 
-Create `src/app/videojs.component.ts`:
+Create `src/app/videojs.record.component.ts`:
 
 ```javascript
 import {
@@ -50,12 +50,12 @@ import * as RecordRTC from 'recordrtc';
 import * as Record from 'videojs-record/dist/videojs.record.js';
 
 @Component({
-  selector: 'videojs',
-  templateUrl: './videojs.component.html',
-  styleUrls: ['./videojs.component.css']
+  selector: 'videojs-record',
+  templateUrl: './videojs.record.component.html',
+  styleUrls: ['./videojs.record.component.css']
 })
 
-export class VideoJSComponent implements OnInit, OnDestroy {
+export class VideoJSRecordComponent implements OnInit, OnDestroy {
 
   // reference to the element itself: used to access events and methods
   private _elementRef: ElementRef
@@ -149,13 +149,13 @@ export class VideoJSComponent implements OnInit, OnDestroy {
 }
 ```
 
-Create `src/app/videojs.component.html`:
+Create `src/app/videojs.record.component.html`:
 
 ```html
 <video id="video_{{idx}}" class="video-js vjs-default-skin"></video>
 ```
 
-Create `src/app/videojs.component.css`:
+Create `src/app/videojs.record.component.css`:
 
 ```css
 /* change player background color */
@@ -164,12 +164,12 @@ Create `src/app/videojs.component.css`:
 }
 ```
 
-Add a `VideoJSComponent` import in `src/app/app.module.ts`:
+Add a `VideoJSRecordComponent` import in `src/app/app.module.ts`:
 
 ```javascript
-import { VideoJSComponent } from './videojs.component';
+import { VideoJSRecordComponent } from './videojs.record.component';
 ```
-And then add `VideoJSComponent` to the `@NgModule` `declarations`:
+And then add `VideoJSRecordComponent` to the `@NgModule` `declarations`:
 
 ```javascript
 @NgModule({
@@ -180,7 +180,7 @@ And then add `VideoJSComponent` to the `@NgModule` `declarations`:
     HomeComponent,
     NoContentComponent,
     XLargeDirective,
-    VideoJSComponent
+    VideoJSRecordComponent
   ],
 ```
 
@@ -198,7 +198,7 @@ videojs.wavesurfer.css is only required when recording audio-only:
 And finally, add the component to the template in `src/app/app.component.ts`:
 
 ```
-<videojs [idx]="1"></videojs>
+<videojs-record [idx]="1"></videojs-record>
 ```
 
 Webpack config
