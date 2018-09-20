@@ -56,7 +56,7 @@ Create `src/components/VideoJSRecord.vue`:
 
 ```html
 <template>
-    <video playsinline id="myVideo" class="video-js vjs-default-skin"></video>
+    <video id="myVideo" class="video-js vjs-default-skin"></video>
 </template>
 
 <style>
