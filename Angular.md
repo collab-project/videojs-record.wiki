@@ -23,7 +23,7 @@ npm install
 
 The Angular starter kit installs the necessary npm packages, creates the project files, and populates the project with a simple default app. This can take some time.
 
-Finally, install `videojs-record` and `@types/video.js` using npm:
+Finally, install and save `videojs-record` and `@types/video.js` using npm:
 ```
 npm install --save videojs-record @types/video.js
 ```
