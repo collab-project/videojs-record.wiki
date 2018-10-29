@@ -4,27 +4,27 @@ Browser support
 If you want to check the current browser support for this library, follow the instructions below to generate a report like this:
 
 ```
-╔═════════════════╤══════════════╤═══════════════╤══════════╗
-║ Browser         │ getUserMedia │ MediaRecorder │ WebAudio ║
-╟─────────────────┼──────────────┼───────────────┼──────────╢
-║ Chrome Desktop  │ ✔            │ ✔             │ ✔        ║
-╟─────────────────┼──────────────┼───────────────┼──────────╢
-║ Android Chrome  │ ✔            │ ✔             │ ✔        ║
-╟─────────────────┼──────────────┼───────────────┼──────────╢
-║ Firefox Desktop │ ✔            │ ✔             │ ✔        ║
-╟─────────────────┼──────────────┼───────────────┼──────────╢
-║ Android Firefox │ ✔            │ ✖             │ ✔        ║
-╟─────────────────┼──────────────┼───────────────┼──────────╢
-║ Edge            │ ✔            │ ✖             │ ✔        ║
-╟─────────────────┼──────────────┼───────────────┼──────────╢
-║ iOS Safari      │ ✔            │ ✖             │ ✔        ║
-╟─────────────────┼──────────────┼───────────────┼──────────╢
-║ Safari Desktop  │ ✔            │ ✖             │ ✔        ║
-╟─────────────────┼──────────────┼───────────────┼──────────╢
-║ Opera Mobile    │ ✔            │ ✖             │ ✔        ║
-╟─────────────────┼──────────────┼───────────────┼──────────╢
-║ Opera Desktop   │ ✔            │ ✔             │ ✔        ║
-╚═════════════════╧══════════════╧═══════════════╧══════════╝
+╔═════════════════╤══════════════╤═══════════════╤══════════╤═════════════════╗
+║ Browser         │ getUserMedia │ MediaRecorder │ WebAudio │ getDisplayMedia ║
+╟─────────────────┼──────────────┼───────────────┼──────────┼─────────────────╢
+║ Chrome Desktop  │ ✔            │ ✔             │ ✔        │ ?               ║
+╟─────────────────┼──────────────┼───────────────┼──────────┼─────────────────╢
+║ Android Chrome  │ ✔            │ ✔             │ ✔        │ ?               ║
+╟─────────────────┼──────────────┼───────────────┼──────────┼─────────────────╢
+║ Firefox Desktop │ ✔            │ ✔             │ ✔        │ ?               ║
+╟─────────────────┼──────────────┼───────────────┼──────────┼─────────────────╢
+║ Android Firefox │ ✔            │ ✖             │ ✔        │ ?               ║
+╟─────────────────┼──────────────┼───────────────┼──────────┼─────────────────╢
+║ Edge            │ ✔            │ ✖             │ ✔        │ ?               ║
+╟─────────────────┼──────────────┼───────────────┼──────────┼─────────────────╢
+║ iOS Safari      │ ✔            │ ✖             │ ✔        │ ?               ║
+╟─────────────────┼──────────────┼───────────────┼──────────┼─────────────────╢
+║ Safari Desktop  │ ✔            │ ✖             │ ✔        │ ?               ║
+╟─────────────────┼──────────────┼───────────────┼──────────┼─────────────────╢
+║ Opera Mobile    │ ✔            │ ✖             │ ✔        │ ?               ║
+╟─────────────────┼──────────────┼───────────────┼──────────┼─────────────────╢
+║ Opera Desktop   │ ✔            │ ✔             │ ✔        │ ?               ║
+╚═════════════════╧══════════════╧═══════════════╧══════════╧═════════════════╝
 ```
 
 The report is generated using the latest data pulled from https://caniuse.com.
@@ -61,7 +61,7 @@ let getUserMedia_support = caniuse.getSupport('stream');
 let webAudio_support = caniuse.getSupport('audio-api');
 
 // table headers
-let data = [['Browser', 'getUserMedia', 'MediaRecorder', 'WebAudio']];
+let data = [['Browser', 'getUserMedia', 'MediaRecorder', 'WebAudio', 'getDisplayMedia']];
 
 // browser mapping
 let browsers = {
@@ -77,10 +77,14 @@ let browsers = {
 };
 
 function checkSupport(target) {
-    if (target.y) {
-        return logSymbols.success;
-    } else if (target.n) {
-        return logSymbols.error;
+    if (target) {
+        if (target.y) {
+            return logSymbols.success;
+        } else if (target.n) {
+            return logSymbols.error;
+        }
+    } else {
+        return '?';
     }
 }
 
@@ -92,8 +96,9 @@ for (index=0; index < keys.length; index++) {
     mrSupport = checkSupport(mediaRecorder_support[browserId]);
     gumSupport = checkSupport(getUserMedia_support[browserId]);
     waSupport = checkSupport(webAudio_support[browserId]);
+    gdmSupport = checkSupport();
 
-    data.push([browserName, gumSupport, mrSupport, waSupport]);
+    data.push([browserName, gumSupport, mrSupport, waSupport, gdmSupport]);
 };
 
 // render table
