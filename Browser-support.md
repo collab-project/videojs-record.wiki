@@ -4,28 +4,27 @@ Browser support
 If you want to check the current browser support for this library, follow the instructions below to generate a report like this:
 
 ```
-$ node browser-support.js 
-╔═════════════════╤═══════════════╤═══════════════╤═══════════════╗
-║ Browser         │ getUserMedia  │ MediaRecorder │ WebAudio      ║
-╟─────────────────┼───────────────┼───────────────┼───────────────╢
-║ Chrome Desktop  │ ✔ (since v53) │ ✔ (since v49) │ ✔ (since v10) ║
-╟─────────────────┼───────────────┼───────────────┼───────────────╢
-║ Android Chrome  │ ✔ (since v67) │ ✔ (since v67) │ ✔ (since v67) ║
-╟─────────────────┼───────────────┼───────────────┼───────────────╢
-║ Firefox Desktop │ ✔ (since v36) │ ✔ (since v29) │ ✔ (since v25) ║
-╟─────────────────┼───────────────┼───────────────┼───────────────╢
-║ Android Firefox │ ✔ (since v60) │ ✖             │ ✔ (since v60) ║
-╟─────────────────┼───────────────┼───────────────┼───────────────╢
-║ Edge            │ ✔ (since v12) │ ✖             │ ✔ (since v12) ║
-╟─────────────────┼───────────────┼───────────────┼───────────────╢
-║ iOS Safari      │ ✔ (since v11) │ ✖             │ ✔ (since v6)  ║
-╟─────────────────┼───────────────┼───────────────┼───────────────╢
-║ Safari Desktop  │ ✔ (since v11) │ ✖             │ ✔ (since v6)  ║
-╟─────────────────┼───────────────┼───────────────┼───────────────╢
-║ Opera Mobile    │ ✔ (since v46) │ ✖             │ ✔ (since v46) ║
-╟─────────────────┼───────────────┼───────────────┼───────────────╢
-║ Opera Desktop   │ ✔ (since v40) │ ✔ (since v36) │ ✔ (since v15) ║
-╚═════════════════╧═══════════════╧═══════════════╧═══════════════╝
+╔═════════════════╤══════════════╤═══════════════╤══════════╗
+║ Browser         │ getUserMedia │ MediaRecorder │ WebAudio ║
+╟─────────────────┼──────────────┼───────────────┼──────────╢
+║ Chrome Desktop  │ ✔            │ ✔             │ ✔        ║
+╟─────────────────┼──────────────┼───────────────┼──────────╢
+║ Android Chrome  │ ✔            │ ✔             │ ✔        ║
+╟─────────────────┼──────────────┼───────────────┼──────────╢
+║ Firefox Desktop │ ✔            │ ✔             │ ✔        ║
+╟─────────────────┼──────────────┼───────────────┼──────────╢
+║ Android Firefox │ ✔            │ ✖             │ ✔        ║
+╟─────────────────┼──────────────┼───────────────┼──────────╢
+║ Edge            │ ✔            │ ✖             │ ✔        ║
+╟─────────────────┼──────────────┼───────────────┼──────────╢
+║ iOS Safari      │ ✔            │ ✖             │ ✔        ║
+╟─────────────────┼──────────────┼───────────────┼──────────╢
+║ Safari Desktop  │ ✔            │ ✖             │ ✔        ║
+╟─────────────────┼──────────────┼───────────────┼──────────╢
+║ Opera Mobile    │ ✔            │ ✖             │ ✔        ║
+╟─────────────────┼──────────────┼───────────────┼──────────╢
+║ Opera Desktop   │ ✔            │ ✔             │ ✔        ║
+╚═════════════════╧══════════════╧═══════════════╧══════════╝
 ```
 
 The report is generated using the latest data pulled from https://caniuse.com.
@@ -79,7 +78,7 @@ let browsers = {
 
 function checkSupport(target) {
     if (target.y) {
-        return logSymbols.success + ' (since v' + target.y + ')';
+        return logSymbols.success;
     } else if (target.n) {
         return logSymbols.error;
     }
