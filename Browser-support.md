@@ -28,7 +28,7 @@ $ node browser-support.js
 ╚═════════════════╧═══════════════╧═══════════════╧═══════════════╝
 ```
 
-The report is generated using data pulled from https://caniuse.com.
+The report is generated using the latest data pulled from https://caniuse.com.
 
 Installation
 ------------
