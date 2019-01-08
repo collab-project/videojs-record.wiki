@@ -1,6 +1,32 @@
 Plugins
 -------
 
+videojs-record supports third-party libraries to add more features. These are called plugins
+and both converter and audio plugins are listed below.
+
+## Converter
+
+It's possible to process and convert the recorded data in the browser using the
+following plugins.
+
+### ts-ebml
+
+[ts-ebml](https://github.com/legokichi/ts-ebml) is a EBML encoder and decoder for creating seekable webm files,
+by injecting metadata like duration.
+
+Include the `videojs.record.ts-ebml.js` plugin:
+
+```html
+<script src="dist/videojs.record.js"></script>
+<script src="dist/plugins/videojs.record.ts-ebml.js"></script>
+```
+
+And specify the `ts-ebml` `convertEngine` option.
+
+Check out the ts-ebml example ([demo](https://collab-project.github.io/videojs-record/examples/video-only-ebml.html) / [source](https://github.com/collab-project/videojs-record/blob/master/examples/plugins/video-only-ebml.html)).
+
+## Audio
+
 RecordRTC is the default recording library but there is also support
 for other audio libraries.
 
