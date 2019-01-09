@@ -30,6 +30,30 @@ Check out the ts-ebml example ([demo](https://collab-project.github.io/videojs-r
 RecordRTC is the default recording library but there is also support
 for other audio libraries.
 
+### opus-recorder
+
+[opus-recorder](https://github.com/chris-rudmin/Recorderjs) provides a Javascript
+implementation of PCM to Opus encoder and exports it into an Ogg container.
+opus-recorder is currently only supported when recording audio-only.
+
+Include the recorder.js script (instead of RecordRTC.js) and place it before
+any other scripts:
+
+```html
+<script src="recorder.js"></script>
+```
+
+And include the `videojs.record.opus-recorder.js` plugin:
+
+```html
+<script src="dist/videojs.record.js"></script>
+<script src="dist/plugins/videojs.record.opus-recorder.js"></script>
+```
+
+And specify the `opus-recorder` `audioEngine` and `audioWorkerURL` options.
+
+Check out the audio-only Opus example ([demo](https://collab-project.github.io/videojs-record/examples/audio-only-opus.html) / [source](https://github.com/collab-project/videojs-record/blob/master/examples/plugins/audio-only-opus.html)).
+
 ### libvorbis.js
 
 Microphone recordings can result in large audio files, especially when there is no native
@@ -58,6 +82,22 @@ And use `libvorbis.js` for the `audioEngine` option.
 
 Check out the audio-only Ogg example ([demo](https://collab-project.github.io/videojs-record/examples/audio-only-ogg.html) / [source](https://github.com/collab-project/videojs-record/blob/master/examples/plugins/audio-only-ogg.html)).
 
+### vmsg
+
+[vmsg](https://github.com/Kagami/vmsg) provides a WebAssembly version of LAME, a fast
+and lightweight MP3 encoder. vmsg is currently only supported when recording audio-only.
+
+Include the `videojs.record.vmsg.js` plugin:
+
+```html
+<script src="dist/videojs.record.js"></script>
+<script src="dist/plugins/videojs.record.vmsg.js"></script>
+```
+
+And specify the `vmg` `audioEngine` and `audioWorkerURL` options.
+
+Check out the audio-only MP3 example ([demo](https://collab-project.github.io/videojs-record/examples/audio-only-mp3.html) / [source](https://github.com/collab-project/videojs-record/blob/master/examples/plugins/audio-only-mp3.html)).
+
 ### lamejs
 
 [lamejs](https://github.com/zhuker/lamejs) provides a Javascript
@@ -74,31 +114,7 @@ Include the `videojs.record.lamejs.js` plugin:
 
 Enable lamejs by specifying the `lamejs` `audioEngine` and the `audioWorkerURL` options.
 
-Check out the audio-only MP3 example ([demo](https://collab-project.github.io/videojs-record/examples/audio-only-mp3.html) / [source](https://github.com/collab-project/videojs-record/blob/master/examples/plugins/audio-only-mp3.html)).
-
-### opus-recorder
-
-[opus-recorder](https://github.com/chris-rudmin/Recorderjs) provides a Javascript
-implementation of PCM to Opus encoder and exports it into an Ogg container.
-opus-recorder is currently only supported when recording audio-only.
-
-Include the recorder.js script (instead of RecordRTC.js) and place it before
-any other scripts:
-
-```html
-<script src="recorder.js"></script>
-```
-
-And include the `videojs.record.opus-recorder.js` plugin:
-
-```html
-<script src="dist/videojs.record.js"></script>
-<script src="dist/plugins/videojs.record.opus-recorder.js"></script>
-```
-
-And specify the `opus-recorder` `audioEngine` and `audioWorkerURL` options.
-
-Check out the audio-only Opus example ([demo](https://collab-project.github.io/videojs-record/examples/audio-only-opus.html) / [source](https://github.com/collab-project/videojs-record/blob/master/examples/plugins/audio-only-opus.html)).
+Check out the audio-only MP3 example ([demo](https://collab-project.github.io/videojs-record/examples/audio-only-lamejs.html) / [source](https://github.com/collab-project/videojs-record/blob/master/examples/plugins/audio-only-lamejs.html)).
 
 ### recorder.js
 
