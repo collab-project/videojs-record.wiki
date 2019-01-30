@@ -36,8 +36,8 @@ const videoJsOptions = {
         // wavesurfer section is only needed when recording audio-only
         wavesurfer: {
             src: 'live',
-            waveColor: "#36393b",
-            progressColor: "black",
+            waveColor: '#36393b',
+            progressColor: 'black',
             debug: true,
             cursorWidth: 1,
             msDisplayMax: 20,
