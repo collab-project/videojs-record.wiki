@@ -4,6 +4,17 @@ Plugins
 videojs-record supports third-party libraries to add more features. These are called plugins
 and both converter and audio plugins are listed below.
 
+- [Converter](#converter)
+    - [ts-ebml](#ts-ebml)
+- [Audio](#audio)
+    - [opus-recorder](#opus-recorder)
+    - [libvorbis.js](#libvorbisjs)
+    - [vmsg](#vmsg)
+    - [lamejs](#lamejs)
+    - [recorder.js](#recorderjs)
+
+***
+
 ## Converter
 
 It's possible to process and convert the recorded data in the browser using the
@@ -24,6 +35,8 @@ Include the `videojs.record.ts-ebml.js` plugin:
 And specify the `ts-ebml` `convertEngine` option.
 
 Check out the ts-ebml example ([demo](https://collab-project.github.io/videojs-record/examples/video-only-ebml.html) / [source](https://github.com/collab-project/videojs-record/blob/master/examples/plugins/video-only-ebml.html)).
+
+***
 
 ## Audio
 
