@@ -170,6 +170,11 @@ document.addEventListener('DOMContentLoaded', function() {
         // can be downloaded by the user, stored on server etc.
         console.log('finished recording: ', player.recordedData);
     });
+
+    // error handler
+    player.on('error', function(element, error) {
+        console.error(error);
+    });
 });
 ```
 
