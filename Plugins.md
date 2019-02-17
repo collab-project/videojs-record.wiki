@@ -6,6 +6,8 @@ and both converter and audio plugins are listed below.
 
 - [Converter](#converter)
     - [ts-ebml](#ts-ebml)
+- [Video](#video)
+    - [webm-wasm](#webm-wasm)
 - [Audio](#audio)
     - [opus-recorder](#opus-recorder)
     - [libvorbis.js](#libvorbisjs)
@@ -38,9 +40,31 @@ Check out the ts-ebml example ([demo](https://collab-project.github.io/videojs-r
 
 ***
 
+## Video
+
+RecordRTC is the default video recording library but there is also support
+for other video libraries.
+
+### webm-wasm
+
+[webm-wasm](https://github.com/GoogleChromeLabs/webm-wasm) creates WebM recordings in JavaScript using libwebm (compiled using WebAssembly).
+
+Include the `videojs.record.webm-wasm.js` plugin:
+
+```html
+<script src="dist/videojs.record.js"></script>
+<script src="dist/plugins/videojs.record.webm-wasm.js"></script>
+```
+
+And specify the `webm-wasm` `videoEngine`, `videoWorkerURL` and `videoWebAssemblyURL` options.
+
+Check out the video-only webm-wasm example ([demo](https://collab-project.github.io/videojs-record/examples/video-only-webm-wasm.html) / [source](https://github.com/collab-project/videojs-record/blob/master/examples/plugins/video-only-webm-wasm.html)).
+
+***
+
 ## Audio
 
-RecordRTC is the default recording library but there is also support
+RecordRTC is the default audio recording library but there is also support
 for other audio libraries.
 
 ### opus-recorder
