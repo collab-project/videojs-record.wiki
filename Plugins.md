@@ -6,6 +6,7 @@ and both converter and audio plugins are listed below.
 
 - [Converter](#converter)
     - [ts-ebml](#ts-ebml)
+    - [ffmpeg.js](#ffmpegjs)
 - [Video](#video)
     - [webm-wasm](#webm-wasm)
 - [Audio](#audio)
@@ -37,6 +38,10 @@ Include the `videojs.record.ts-ebml.js` plugin:
 And specify the `ts-ebml` `convertEngine` option.
 
 Check out the ts-ebml example ([demo](https://collab-project.github.io/videojs-record/examples/video-only-ebml.html) / [source](https://github.com/collab-project/videojs-record/blob/master/examples/plugins/video-only-ebml.html)).
+
+### ffmpeg.js
+
+TODO: see https://github.com/collab-project/videojs-record/pull/201
 
 ***
 
