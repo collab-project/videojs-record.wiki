@@ -148,7 +148,6 @@ const playerOptions = {
 document.addEventListener('DOMContentLoaded', function() {
     // create player
     player = videojs(elementId, playerOptions, function() {
-        console.log('player ready! id:', elementId);
         // print version information at startup
         var msg = 'Using video.js ' + videojs.VERSION +
             ' with videojs-record ' + videojs.getPluginVersion('record') +
