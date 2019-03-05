@@ -10,13 +10,13 @@ This tutorial uses the [Angular starter kit](https://github.com/gdi2290/angular-
 
 Clone the starter kit using Git:
 
-```
+```console
 git clone --depth 1 https://github.com/gdi2290/angular-starter.git
 ```
 
 Change to the repository directory and install the dependencies:
 
-```
+```console
 cd angular-starter
 npm install
 ```
@@ -24,7 +24,8 @@ npm install
 The Angular starter kit installs the necessary npm packages, creates the project files, and populates the project with a simple default app. This can take some time.
 
 Finally, install and save `videojs-record` and `@types/video.js` using npm:
-```
+
+```console
 npm install --save videojs-record @types/video.js
 ```
 
@@ -201,7 +202,7 @@ videojs.wavesurfer.css is only required when recording audio-only:
 
 And finally, add the component to the template in `src/app/app.component.ts`:
 
-```
+```ts
 <videojs-record [idx]="1"></videojs-record>
 ```
 
@@ -219,7 +220,8 @@ And change the `alias` definition in the `resolve` section to:
 ```javascript
 alias: {
     videojs: 'video.js',
-    WaveSurfer: 'wavesurfer.js'
+    WaveSurfer: 'wavesurfer.js',
+    RecordRTC: 'recordrtc'
 }
 ```
 
@@ -239,7 +241,7 @@ Run example
 
 Start the development server:
 
-```
+```console
 npm start
 ```
 
