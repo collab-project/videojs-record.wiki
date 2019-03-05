@@ -4,13 +4,13 @@ This page shows how to get started with [React](https://reactjs.org) and videojs
 
 Create an example application called `record-app`:
 
-```
+```console
 npx create-react-app record-app
 ```
 
 Install videojs-record:
 
-```
+```console
 cd record-app
 npm install --save videojs-record
 ```
@@ -87,7 +87,6 @@ import Wavesurfer from 'videojs-wavesurfer/dist/videojs.wavesurfer.js';
 import 'videojs-record/dist/css/videojs.record.css';
 import Record from 'videojs-record/dist/videojs.record.js';
 
-
 class App extends Component {
     componentDidMount() {
         // instantiate Video.js
@@ -144,7 +143,7 @@ class App extends Component {
 export default App;
 ```
 
-Add this to `src/index.css`:
+Add the following to `src/index.css`:
 
 ```css
 /* change player background color */
@@ -157,7 +156,7 @@ Add this to `src/index.css`:
 
 Eject the app (once):
 
-```
+```console
 npm run eject
 ```
 
