@@ -136,6 +136,10 @@ export class VideoJSRecordComponent implements OnInit, OnDestroy {
     this.player.on('error', (element, error) => {
       console.warn(error);
     });
+
+    this.player.on('deviceError', () => {
+      console.error('device error:', this.player.deviceErrorCode);
+    });
   }
 
   // use ngOnDestroy to detach event handlers and remove the player
