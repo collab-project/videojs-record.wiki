@@ -57,7 +57,13 @@ module.exports = {
             RecordRTC: 'recordrtc',
             MediaStreamRecorder: ['recordrtc', 'MediaStreamRecorder']
         })
-    ]
+    ],
+    module: {
+        rules: [{
+            test: /\.css$/,
+            use: ['style-loader', 'css-loader'],
+        }]
+    }
 };
 ```
 
