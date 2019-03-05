@@ -61,7 +61,6 @@ Create `src/components/VideoJSRecord.vue`:
 </template>
 
 <script>
-    /* eslint-disable no-console */
     import 'video.js/dist/video-js.css'
     import 'videojs-record/dist/css/videojs.record.css'
 
@@ -94,6 +93,7 @@ Create `src/components/VideoJSRecord.vue`:
             };
         },
         mounted() {
+            /* eslint-disable no-console */
             this.player = videojs('#myVideo', this.options, () => {
                 // print version information at startup
                 var msg = 'Using video.js ' + videojs.VERSION +
