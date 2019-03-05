@@ -17,7 +17,7 @@ cd webpack-test
 Now install Webpack and videojs-record using npm:
 
 ```console
-npm install webpack webpack-dev-server webpack-cli
+npm install webpack webpack-dev-server webpack-cli css-loader style-loader
 npm install videojs-record
 ```
 
@@ -79,9 +79,6 @@ And create `src/index.html` containing:
       <meta charset="utf-8">
       <title>Webpack videojs-record example</title>
 
-      <link href="/node_modules/video.js/dist/video-js.min.css" rel="stylesheet">
-      <link href="/node_modules/videojs-record/dist/css/videojs.record.css" rel="stylesheet">
-
       <script src="/dist/app.bundle.js" type="text/javascript"></script>
 
       <style>
@@ -103,7 +100,10 @@ Create `src/app.js`:
 
 ```javascript
 /* eslint-disable */
+/* eslint-disable */
+import video_css from 'video.js/dist/video-js.min.css';
 import videojs from 'video.js';
+
 import 'webrtc-adapter';
 import RecordRTC from 'recordrtc';
 
@@ -115,11 +115,12 @@ import MicrophonePlugin from 'wavesurfer.js/dist/plugin/wavesurfer.microphone.js
 WaveSurfer.microphone = MicrophonePlugin;
 
 // register videojs-wavesurfer plugin
-import 'videojs-wavesurfer/dist/css/videojs.wavesurfer.css';
+import wavesurfer_css from 'videojs-wavesurfer/dist/css/videojs.wavesurfer.css';
 import Wavesurfer from 'videojs-wavesurfer/dist/videojs.wavesurfer.js';
 */
 
 // register videojs-record plugin with this import
+import record_css from 'videojs-record/dist/css/videojs.record.css';
 import Record from 'videojs-record/dist/videojs.record.js';
 
 var player;
