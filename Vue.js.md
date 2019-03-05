@@ -130,7 +130,7 @@ Create `src/components/VideoJSRecord.vue`:
                 console.warn(error);
             });
 
-            this.player.on('deviceError', function() {
+            this.player.on('deviceError', () => {
                 console.error('device error:', this.player.deviceErrorCode);
             });
         },
