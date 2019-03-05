@@ -48,7 +48,8 @@ module.exports = {
     resolve: {
         alias: {
             videojs: 'video.js',
-            WaveSurfer: 'wavesurfer.js'
+            WaveSurfer: 'wavesurfer.js',
+            RecordRTC: 'recordrtc'
         }
     },
     plugins: [
