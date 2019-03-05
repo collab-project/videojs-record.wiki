@@ -119,6 +119,10 @@ class App extends Component {
         this.player.on('error', (element, error) => {
             console.warn(error);
         });
+
+        this.player.on('deviceError', () => {
+            console.error('device error:', this.player.deviceErrorCode);
+        });
     }
 
     // destroy player on unmount
