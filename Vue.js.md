@@ -60,14 +60,8 @@ Create `src/components/VideoJSRecord.vue`:
     <video id="myVideo" class="video-js vjs-default-skin"></video>
 </template>
 
-<style>
-/* change player background color */
-#myVideo {
-  background-color: #95DDF5;
-}
-</style>
-
 <script>
+    /* eslint-disable no-console */
     import 'video.js/dist/video-js.css'
     import 'videojs-record/dist/css/videojs.record.css'
 
@@ -162,6 +156,13 @@ export default {
   }
 }
 </script>
+
+<style>
+/* change player background color */
+#myVideo {
+  background-color: #95DDF5;
+}
+</style>
 ```
 
 Run example
