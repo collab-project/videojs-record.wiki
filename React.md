@@ -64,10 +64,10 @@ Edit `src/App.js`:
 import React, { Component } from 'react';
 
 import './App.css';
-import 'video.js/dist/video-js.css';
-import 'videojs-record/dist/css/videojs.record.css';
 
+import 'video.js/dist/video-js.css';
 import videojs from 'video.js';
+
 import 'webrtc-adapter';
 import RecordRTC from 'recordrtc';
 
@@ -84,6 +84,7 @@ import Wavesurfer from 'videojs-wavesurfer/dist/videojs.wavesurfer.js';
 */
 
 // register videojs-record plugin with this import
+import 'videojs-record/dist/css/videojs.record.css';
 import Record from 'videojs-record/dist/videojs.record.js';
 
 
