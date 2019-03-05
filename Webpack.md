@@ -8,14 +8,15 @@ Setup
 
 Let's create a simple project in a directory (`/tmp/webpack-test` in this case):
 
-```
+```console
 cd /tmp
 mkdir webpack-test
 cd webpack-test
 ```
 
 Now install Webpack and videojs-record using npm:
-```
+
+```console
 npm install webpack webpack-dev-server webpack-cli
 npm install videojs-record
 ```
@@ -64,7 +65,8 @@ Sample project
 --------------
 
 Create the `src` directory:
-```
+
+```console
 mkdir src
 ```
 
@@ -183,7 +185,7 @@ Run example
 
 Start the Webpack development server:
 
-```
+```console
 ./node_modules/.bin/webpack-dev-server --mode=development
 ```
 
