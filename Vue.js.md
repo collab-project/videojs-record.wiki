@@ -5,19 +5,19 @@ Installation
 
 Install the [Vue.js CLI](https://cli.vuejs.org/guide/) globally:
 
-```
+```console
 npm install -g @vue/cli
 ```
 
 Create a new application called `record-app`:
 
-```
+```console
 vue create --preset default record-app
 ```
 
 Install videojs-record:
 
-```
+```console
 cd record-app
 npm install --save videojs-record
 ```
@@ -168,7 +168,7 @@ Run example
 
 Start the Vue.js development server:
 
-```
+```console
 npm run serve
 ```
 
