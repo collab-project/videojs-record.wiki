@@ -24,7 +24,7 @@ import React from 'react';
 import ReactDOM from 'react-dom';
 import './index.css';
 import App from './App';
-import registerServiceWorker from './registerServiceWorker';
+import * as serviceWorker from './serviceWorker';
 
 const videoJsOptions = {
     controls: true,
@@ -54,7 +54,11 @@ const videoJsOptions = {
 };
 
 ReactDOM.render(<App { ...videoJsOptions }/>, document.getElementById('root'));
-registerServiceWorker();
+
+// If you want your app to work offline and load faster, you can change
+// unregister() to register() below. Note this comes with some pitfalls.
+// Learn more about service workers: http://bit.ly/CRA-PWA
+serviceWorker.unregister();
 ```
 
 Edit `src/App.js`:
@@ -154,17 +158,25 @@ Add the following to `src/index.css`:
 
 ## Webpack configuration
 
+Commit the changes:
+
+```console
+git add .
+git commit -am "Save before ejecting"
+```
+
 Eject the app (once):
 
 ```console
 npm run eject
 ```
 
-Now adjust the webpack config: edit `config/webpack.config.dev.js`:
+Now adjust the webpack config by editing the file `config/webpack.config.dev.js`:
 
 - add the following to the `plugins` array at the bottom of the file:
 
 ```javascript
+// videojs-record
 new webpack.ProvidePlugin({
       videojs: 'video.js/dist/video.cjs.js',
       RecordRTC: 'recordrtc',
@@ -177,6 +189,7 @@ new webpack.ProvidePlugin({
 alias: {
     videojs: 'video.js',
     WaveSurfer: 'wavesurfer.js',
+    RecordRTC: 'recordrtc',
 
     // Support React Native Web
     // https://www.smashingmagazine.com/2016/08/a-glimpse-into-the-future-with-react-native-for-web/
