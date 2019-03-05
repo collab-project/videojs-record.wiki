@@ -128,6 +128,10 @@ Create `src/components/VideoJSRecord.vue`:
             this.player.on('error', (element, error) => {
                 console.warn(error);
             });
+
+            this.player.on('deviceError', function() {
+                console.error('device error:', this.player.deviceErrorCode);
+            });
         },
         beforeDestroy() { 
             if (this.player) {
