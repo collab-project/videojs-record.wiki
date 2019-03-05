@@ -176,6 +176,10 @@ document.addEventListener('DOMContentLoaded', function() {
     player.on('error', function(element, error) {
         console.error(error);
     });
+
+    player.on('deviceError', function() {
+        console.error(player.deviceErrorCode);
+    });
 });
 ```
 
