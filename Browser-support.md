@@ -1,7 +1,12 @@
-Browser API support
-===================
+Browser support
+===============
 
-If you want to check the current browser API support for this library, follow the instructions below to generate a report like this:
+TODO
+
+Browser API
+-----------
+
+Current browser API support for this library:
 
 ```
 ╔═════════════════╤══════════════╤═══════════════╤══════════╤═════════════════╗
@@ -29,8 +34,10 @@ If you want to check the current browser API support for this library, follow th
 
 The report is generated using the latest data pulled from https://caniuse.com.
 
-Installation
-------------
+If you want to generate a table like this with the latest data, read the instructions
+below.
+
+### Installation
 
 Install the dependencies with npm:
 
@@ -38,8 +45,7 @@ Install the dependencies with npm:
 npm install caniuse-api table log-symbols
 ```
 
-Usage
------
+### Usage
 
 Now copy the script below into a new file, e.g. `browser-support.js` and run that file with node.js to generate and display the report in the console:
 
@@ -47,8 +53,7 @@ Now copy the script below into a new file, e.g. `browser-support.js` and run tha
 node browser-support.js
 ```
 
-Script
-------
+### Script
 
 ```javascript
 const table = require('table');
