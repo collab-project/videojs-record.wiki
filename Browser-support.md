@@ -1,5 +1,5 @@
-Browser support
-===============
+Browser API support
+===================
 
 If you want to check the current browser API support for this library, follow the instructions below to generate a report like this:
 
