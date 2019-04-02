@@ -1,7 +1,15 @@
 Browser support
 ===============
 
-TODO
+| Browser        | Support           | Features |
+| ------------- |-------------|-------------|
+| Firefox | Stable / Aurora / Nightly | Audio + Video + Image + Screen |
+| Google Chrome | Stable / Canary / Beta / Dev | Audio + Video + Image + screen |
+| Chrome iOS | Not supported (missing `getUserMedia`) | - |
+| Opera | Stable / NEXT | Audio + Video + Image + Screen |
+| Android | Chrome / Firefox / Opera | Audio + Video + Image |
+| Safari | Stable / Beta/ Preview (OSX/iOS) | Audio + Video + Image + Screen |
+| Microsoft Edge | Normal Build | Audio + Image but **no video or screen** |
 
 Browser API
 -----------
