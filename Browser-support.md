@@ -1,15 +1,16 @@
 Browser support
 ===============
 
-| Browser        | Support           | Features |
-| ------------- |-------------|-------------|
-| Firefox | Stable / Aurora / Nightly | Audio + Video + Image + Screen |
-| Google Chrome | Stable / Canary / Beta / Dev | Audio + Video + Image + screen |
-| Chrome iOS | Not supported (missing `getUserMedia`) | - |
-| Opera | Stable / NEXT | Audio + Video + Image + Screen |
-| Android | Chrome / Firefox / Opera | Audio + Video + Image |
-| Safari | Stable / Beta/ Preview (OSX/iOS) | Audio + Video + Image + Screen |
-| Microsoft Edge | Normal Build | Audio + Image but **no video or screen** |
+| Browser       | Version     | Features    | Related ticket(s)  |
+|-------------|-------------|-------------|-------------|
+| Firefox | Stable / Aurora / Nightly | Audio + Video + Image + Screen | |
+| Chrome | Stable / Canary / Beta / Dev | Audio + Video + Image + screen | |
+| Chrome iOS | Not supported (missing `getUserMedia`) | - | |
+| Opera | Stable / NEXT | Audio + Video + Image + Screen | |
+| Android | Chrome / Firefox / Opera | Audio + Video + Image | |
+| Safari | Stable / Beta / Preview | Audio + Video + Image + Screen | [#332](https://github.com/collab-project/videojs-record/issues/332) |
+| Safari iOS | Stable / Beta | Audio + Image | [#332](https://github.com/collab-project/videojs-record/issues/332) |
+| Microsoft Edge | Normal Build | Audio + Image | [#178](https://github.com/collab-project/videojs-record/issues/178) |
 
 Browser API
 -----------
