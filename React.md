@@ -144,7 +144,7 @@ class App extends Component {
     render() {
         return (
         <div data-vjs-player>
-            <video id="myVideo" ref={node => this.videoNode = node} className="video-js vjs-default-skin"></video>
+            <video id="myVideo" ref={node => this.videoNode = node} className="video-js vjs-default-skin" playsinline></video>
         </div>
         );
     }
