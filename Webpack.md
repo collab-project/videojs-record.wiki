@@ -97,7 +97,7 @@ And create `src/index.html` containing:
   </head>
 
   <body>
-    <video id="myVideo" class="video-js vjs-default-skin"></video>
+    <video id="myVideo" class="video-js vjs-default-skin" playsinline></video>
   </body>
 
 </html>
