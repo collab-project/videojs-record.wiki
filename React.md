@@ -1,4 +1,4 @@
-This page shows how to get started with [React](https://reactjs.org) and videojs-record using the [create-react-app](https://github.com/facebook/create-react-app).
+This page shows how to get started with [React](https://reactjs.org) and videojs-record using the [create-react-app](https://github.com/facebook/create-react-app) utility.
 
 ## Installation
 
@@ -13,6 +13,12 @@ Install videojs-record:
 ```console
 cd record-app
 npm install --save videojs-record
+```
+
+Install [react-app-wired](https://github.com/timarney/react-app-rewired) that we'll use to configure Webpack:
+
+```console
+npm install react-app-rewired --save-dev
 ```
 
 ## Application
@@ -158,43 +164,43 @@ Add the following to `src/index.css`:
 
 ## Webpack configuration
 
-Commit the changes:
-
-```console
-git add .
-git commit -am "Save before ejecting"
-```
-
-Eject the app (once):
-
-```console
-npm run eject
-```
-
-Now adjust the webpack config by editing the file `config/webpack.config.dev.js`:
-
-- add the following to the `plugins` array at the bottom of the file:
+Create a `config-overrides.js` file in the root directory:
 
 ```javascript
-// videojs-record
-new webpack.ProvidePlugin({
-      videojs: 'video.js/dist/video.cjs.js',
-      RecordRTC: 'recordrtc',
-      MediaStreamRecorder: ['recordrtc', 'MediaStreamRecorder']
-}),
+const webpack = require("webpack");
+
+module.exports = function override(config, env) {
+  // Extend the config to work with the videojs-record project without ejecting create react app.
+  // Reference: https://github.com/collab-project/videojs-record/wiki/React
+  // Instead of ejecting apply webpack config changes here.
+  const videojsPlugin = new webpack.ProvidePlugin({
+    videojs: "video.js/dist/video.cjs.js",
+    RecordRTC: "recordrtc",
+    MediaStreamRecorder: ["recordrtc", "MediaStreamRecorder"]
+  });
+  const videojsAlias = {
+    videojs: "video.js",
+    WaveSurfer: "wavesurfer.js",
+    RecordRTC: "recordrtc"
+  };
+  config.resolve.alias = { ...config.resolve.alias, ...videojsAlias };
+  config.plugins.push(videojsPlugin);
+  return config;
+};
 ```
-- the `alias` section should look like this:
 
-```javascript
-alias: {
-    videojs: 'video.js',
-    WaveSurfer: 'wavesurfer.js',
-    RecordRTC: 'recordrtc',
+'Flip' the existing calls to `react-scripts` in the `scripts` section of `package.json` for start, build and test:
 
-    // Support React Native Web
-    // https://www.smashingmagazine.com/2016/08/a-glimpse-into-the-future-with-react-native-for-web/
-    'react-native': 'react-native-web',
-},
+```diff
+  "scripts": {
+-   "start": "react-scripts start",
++   "start": "react-app-rewired start",
+-   "build": "react-scripts build",
++   "build": "react-app-rewired build",
+-   "test": "react-scripts test --env=jsdom",
++   "test": "react-app-rewired test --env=jsdom",
+    "eject": "react-scripts eject"
+}
 ```
 
 ## Run
