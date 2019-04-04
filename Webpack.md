@@ -107,7 +107,6 @@ Create `src/app.js`:
 
 ```javascript
 /* eslint-disable */
-/* eslint-disable */
 import video_css from 'video.js/dist/video-js.min.css';
 import videojs from 'video.js';
 
