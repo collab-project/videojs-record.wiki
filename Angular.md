@@ -157,7 +157,7 @@ export class VideoJSRecordComponent implements OnInit, OnDestroy {
 Create `src/app/videojs.record.component.html`:
 
 ```html
-<video id="video_{{idx}}" class="video-js vjs-default-skin"></video>
+<video id="video_{{idx}}" class="video-js vjs-default-skin" playsinline></video>
 ```
 
 Create `src/app/videojs.record.component.css`:
