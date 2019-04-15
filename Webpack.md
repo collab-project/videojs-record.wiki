@@ -17,7 +17,7 @@ cd webpack-test
 Now install Webpack and videojs-record using npm:
 
 ```console
-npm install webpack webpack-dev-server webpack-cli css-loader style-loader
+npm install -D webpack webpack-dev-server webpack-cli css-loader style-loader
 npm install videojs-record
 ```
 
