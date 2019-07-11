@@ -1,8 +1,7 @@
 Plugins
 -------
 
-videojs-record supports third-party libraries to add more features. These are called plugins
-and both converter and audio plugins are listed below.
+videojs-record supports third-party libraries to add more features.
 
 - [Converter](#converter)
     - [ts-ebml](#ts-ebml)
