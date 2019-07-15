@@ -186,8 +186,7 @@ module.exports = function override(config, env) {
   // Instead of ejecting apply webpack config changes here.
   const videojsPlugin = new webpack.ProvidePlugin({
     videojs: "video.js/dist/video.cjs.js",
-    RecordRTC: "recordrtc",
-    MediaStreamRecorder: ["recordrtc", "MediaStreamRecorder"]
+    RecordRTC: "recordrtc"
   });
   const videojsAlias = {
     videojs: "video.js",
