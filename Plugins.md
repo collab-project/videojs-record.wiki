@@ -91,7 +91,14 @@ And include the `videojs.record.opus-recorder.js` plugin:
 <script src="dist/plugins/videojs.record.opus-recorder.js"></script>
 ```
 
-And specify the `opus-recorder` `audioEngine` and `audioWorkerURL` options.
+And specify the `opus-recorder` `audioEngine` and `audioWorkerURL` options. Use the `pluginLibraryOptions` option to specify optional settings for the opus-recorder library. For example:
+
+```javascript
+pluginLibraryOptions: {
+    monitorGain: 0.4,
+    originalSampleRateOverride: 16000
+}
+```
 
 Check out the audio-only Opus example ([demo](https://collab-project.github.io/videojs-record/examples/audio-only-opus.html) / [source](https://github.com/collab-project/videojs-record/blob/master/examples/plugins/audio-only-opus.html)).
 
@@ -135,7 +142,14 @@ Include the `videojs.record.vmsg.js` plugin:
 <script src="dist/plugins/videojs.record.vmsg.js"></script>
 ```
 
-And specify the `vmg` `audioEngine` and `audioWorkerURL` options.
+And specify the `vmsg` `audioEngine` and `audioWorkerURL` options. Use the `pluginLibraryOptions` option to specify optional settings for the vmsg library. For example:
+
+```javascript
+pluginLibraryOptions: {
+    shimURL: '/static/js/wasm-polyfill.js',
+    pitch: 1
+}
+```
 
 Check out the audio-only MP3 example ([demo](https://collab-project.github.io/videojs-record/examples/audio-only-mp3.html) / [source](https://github.com/collab-project/videojs-record/blob/master/examples/plugins/audio-only-mp3.html)).
 
