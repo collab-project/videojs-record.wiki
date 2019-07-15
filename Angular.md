@@ -231,8 +231,7 @@ Finally, add the `ProvidePlugin` to the `plugins` section at the bottom of the f
 plugins: [
   new ProvidePlugin({
     videojs: 'video.js/dist/video.cjs.js',
-    RecordRTC: 'recordrtc',
-    MediaStreamRecorder: ['recordrtc', 'MediaStreamRecorder']
+    RecordRTC: 'recordrtc'
   }),
 ```
 
