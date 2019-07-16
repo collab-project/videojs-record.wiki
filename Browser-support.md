@@ -3,8 +3,8 @@ Browser support
 
 | Browser       | Version     | Features    | Related ticket(s)  |
 |-------------|-------------|-------------|-------------|
-| Firefox | Stable / Aurora / Nightly | Audio + Video + Image + Screen | |
-| Chrome | Stable / Canary / Beta / Dev | Audio + Video + Image + screen | |
+| Firefox | Stable / Aurora / Nightly | Audio + Video + Image + Screen + Screen w/ Audio | |
+| Chrome | Stable / Canary / Beta / Dev | Audio + Video + Image + Screen + Screen w/ Audio | |
 | Chrome iOS | Not supported (missing `getUserMedia`) | - | |
 | Opera | Stable / NEXT | Audio + Video + Image + Screen | |
 | Android | Chrome / Firefox / Opera | Audio + Video + Image | |
