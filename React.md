@@ -199,7 +199,7 @@ module.exports = function override(config, env) {
 };
 ```
 
-'Flip' the existing calls to `react-scripts` in the `scripts` section of `package.json` for the `start`, `build` and `test` commands:
+Change the existing calls to `react-scripts` in the `scripts` section of `package.json` for the `start`, `build` and `test` commands:
 
 ```diff
   "scripts": {
