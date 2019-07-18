@@ -63,6 +63,7 @@ Create `src/components/VideoJSRecord.vue`:
     import 'video.js/dist/video-js.css'
     import 'videojs-record/dist/css/videojs.record.css'
 
+    import 'webrtc-adapter'
     import RecordRTC from 'recordrtc'
 
     import videojs from 'video.js'
