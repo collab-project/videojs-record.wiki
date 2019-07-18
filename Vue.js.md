@@ -63,7 +63,10 @@ Create `src/components/VideoJSRecord.vue`:
     import 'video.js/dist/video-js.css'
     import 'videojs-record/dist/css/videojs.record.css'
 
+    import RecordRTC from 'recordrtc'
+
     import videojs from 'video.js'
+    // eslint-disable-next-line
     import Record from 'videojs-record/dist/videojs.record.js'
 
     export default {
