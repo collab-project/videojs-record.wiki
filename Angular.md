@@ -8,16 +8,16 @@ Installation
 
 This tutorial uses the [Angular starter kit](https://github.com/gdi2290/angular-starter) to quickly setup an Angular development environment.
 
-Clone the starter kit using Git:
+Clone the starter kit using Git to create a new project:
 
 ```console
-git clone --depth 1 https://github.com/gdi2290/angular-starter.git
+git clone --depth 1 https://github.com/gdi2290/angular-starter.git angular-record-app
 ```
 
-Change to the repository directory and install the dependencies:
+Change to the project directory and install the dependencies:
 
 ```console
-cd angular-starter
+cd angular-record-app
 npm install
 ```
 
@@ -46,6 +46,17 @@ import {
 import videojs from 'video.js';
 import * as adapter from 'webrtc-adapter/out/adapter_no_global.js';
 import * as RecordRTC from 'recordrtc';
+
+/*
+// Required imports when recording audio-only using the videojs-wavesurfer plugin
+import WaveSurfer from 'wavesurfer.js';
+import MicrophonePlugin from 'wavesurfer.js/dist/plugin/wavesurfer.microphone.js';
+WaveSurfer.microphone = MicrophonePlugin;
+
+// Register videojs-wavesurfer plugin
+import 'videojs-wavesurfer/dist/css/videojs.wavesurfer.css';
+import Wavesurfer from 'videojs-wavesurfer/dist/videojs.wavesurfer.js';
+*/
 
 // register videojs-record plugin with this import
 import * as Record from 'videojs-record/dist/videojs.record.js';
@@ -209,7 +220,8 @@ And finally, add the component to the template in `src/app/app.component.ts`:
 Webpack config
 --------------
 
-Add a `ProvidePlugin` import at the top of `config/webpack.common.js`:
+Add a `ProvidePlugin` import at the top of `config/webpack.common.js`,
+e.g. in the `Webpack Plugins` section:
 
 ```javascript
 const ProvidePlugin = require('webpack/lib/ProvidePlugin');
