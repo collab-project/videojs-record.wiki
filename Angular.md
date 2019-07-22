@@ -37,7 +37,6 @@ dependencies:
     },
     "devDependencies": {
         "@types/node": "^12.6.8",
-        "angular2-template-loader": "^0.6.2",
         "html-webpack-plugin": "^3.2.0",
         "raw-loader": "^3.1.0",
         "ts-loader": "^6.0.4",
@@ -94,7 +93,7 @@ module.exports = {
         rules: [
             {
                 test: /\.ts$/,
-                use: ['ts-loader', 'angular2-template-loader']
+                use: ['ts-loader']
             },
             {
                 test: /\.(html|css)$/,
@@ -128,8 +127,7 @@ import {
   Component,
   OnInit,
   OnDestroy,
-  ElementRef,
-  Input
+  ElementRef
 } from '@angular/core';
 
 import videojs from 'video.js';
@@ -152,8 +150,15 @@ import * as Record from 'videojs-record/dist/videojs.record.js';
 
 @Component({
   selector: 'videojs-record',
-  templateUrl: './videojs.record.component.html',
-  styleUrls: ['./videojs.record.component.css']
+  template: `
+    <style>
+    /* change player background color */
+    .video-js video {
+         background-color: #42f489;
+    }
+    </style>
+    <video id="video_{{idx}}" class="video-js vjs-default-skin" playsinline></video>
+    `
 })
 
 export class VideoJSRecordComponent implements OnInit, OnDestroy {
@@ -162,7 +167,7 @@ export class VideoJSRecordComponent implements OnInit, OnDestroy {
   private _elementRef: ElementRef
 
   // index to create unique ID for component
-  @Input() idx: string;
+  idx = 'clip1';
 
   private config: any;
   private player: any; 
@@ -254,28 +259,6 @@ export class VideoJSRecordComponent implements OnInit, OnDestroy {
 }
 ```
 
-Create Angular component template in `src/app/videojs.record.component.html`:
-
-```html
-<video id="video_{{idx}}" class="video-js vjs-default-skin" playsinline></video>
-```
-
-Create Angular component template style in `src/app/videojs.record.component.css`:
-
-```css
-@import '~video.js/dist/video-js.css';
-/*
-videojs.wavesurfer.css is only required when recording audio-only:
-@import '~videojs-wavesurfer/dist/css/videojs.wavesurfer.css';
-*/
-@import '~videojs-record/dist/css/videojs.record.css';
-
-/* change player background color */
-.video-js video {
-  background-color: #42f489;
-}
-```
-
 Create Angular app module in `src/app/app.module.ts`:
 
 ```ts
@@ -319,11 +302,15 @@ And finally, create the main index HTML file in `src/index.html`:
     <base href="/" />
     <title>Angular + videojs-record</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-
+    <!-- styles -->
+    <link href="node_modules/video.js/dist/video-js.css" rel="stylesheet">
+    <!-- videojs.wavesurfer.css is only required when recording audio-only -->
+    <link href="node_modules/videojs-wavesurfer/dist/css/videojs.wavesurfer.css" rel="stylesheet">
+    <link href="node_modules/videojs-record/dist/css/videojs.record.css" rel="stylesheet">
 </head>
 <body>
     <h2>Angular + videojs-record</h2>
-    <videojs-record [idx]="1"></videojs-record>
+    <videojs-record></videojs-record>
 </body>
 </html>
 ```
@@ -337,4 +324,4 @@ Start the development server:
 npm start
 ```
 
-And open http://localhost:3000/ in a browser.
+And open http://localhost:8080/ in a browser.
