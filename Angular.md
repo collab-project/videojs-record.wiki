@@ -1,38 +1,127 @@
 Angular
 =======
 
-This document describes how to setup [Angular](https://angular.io) (version 6 or newer) with videojs-record.
+This document describes how to setup [Angular](https://angular.io) with videojs-record.
 
 Installation
 ------------
 
-This tutorial uses the [Angular starter kit](https://github.com/gdi2290/angular-starter) to quickly setup an Angular development environment.
-
-Clone the starter kit using Git to create a new project:
+Create a project directory, e.g. `angular-record-app`:
 
 ```console
-git clone --depth 1 https://github.com/gdi2290/angular-starter.git angular-record-app
+mkdir angular-record-app
+cd angular-record-app
 ```
 
-Change to the project directory and install the dependencies:
+Create a `package.json` file inside the project directory that contains the project
+dependencies:
+
+```json
+{
+    "name": "angular-record-app",
+    "version": "1.0.0",
+    "scripts": {
+        "start": "webpack-dev-server --mode development --open"
+    },
+    "dependencies": {
+        "@angular/common": "^8.1.2",
+        "@angular/compiler": "^8.1.2",
+        "@angular/core": "^8.1.2",
+        "@angular/forms": "^8.1.2",
+        "@angular/platform-browser": "^8.1.2",
+        "@angular/platform-browser-dynamic": "^8.1.2",
+        "@angular/router": "^8.1.2",
+        "core-js": "^3.1.4",
+        "rxjs": "^6.5.2",
+        "zone.js": "^0.9.1"
+    },
+    "devDependencies": {
+        "@types/node": "^12.6.8",
+        "angular2-template-loader": "^0.6.2",
+        "html-webpack-plugin": "^3.2.0",
+        "raw-loader": "^3.1.0",
+        "ts-loader": "^6.0.4",
+        "typescript": "^3.5.3",
+        "webpack": "^4.36.1",
+        "webpack-cli": "^3.3.6",
+        "webpack-dev-server": "^3.7.2"
+    }
+}
+```
+Install the dependencies:
 
 ```console
-cd angular-record-app
 npm install
 ```
-
-The Angular starter kit installs the necessary npm packages, creates the project files, and populates the project with a simple default app. This can take some time.
-
 Finally, install and save `videojs-record` and `@types/video.js` using npm:
 
 ```console
 npm install --save videojs-record @types/video.js
 ```
 
-Sample project
---------------
+Configuration
+-------------
 
-Create `src/app/videojs.record.component.ts`:
+Create `tsconfig.json`:
+
+```json
+{
+    "compilerOptions": {
+        "emitDecoratorMetadata": true,
+        "experimentalDecorators": true,
+        "target": "ES5"
+    }
+}
+```
+
+Create a Webpack config file called `webpack.config.js`:
+
+```javascript
+const HtmlWebpackPlugin = require('html-webpack-plugin');
+const ProvidePlugin = require('webpack/lib/ProvidePlugin');
+
+module.exports = {
+    entry: './src/main.ts',
+    resolve: {
+        extensions: ['.ts', '.js'],
+        alias: {
+            videojs: 'video.js',
+            WaveSurfer: 'wavesurfer.js',
+            RecordRTC: 'recordrtc'
+        }
+    },
+    module: {
+        rules: [
+            {
+                test: /\.ts$/,
+                use: ['ts-loader', 'angular2-template-loader']
+            },
+            {
+                test: /\.(html|css)$/,
+                use: 'raw-loader'
+            }
+        ]
+    },
+    plugins: [
+        new ProvidePlugin({
+            videojs: 'video.js/dist/video.cjs.js',
+            RecordRTC: 'recordrtc'
+        }),
+        new HtmlWebpackPlugin({ template: './src/index.html' })
+    ]
+}
+```
+
+Sample Project Code
+-------------------
+
+Create a `src/app/` directory inside the project:
+
+```console
+mkdir -p src/app
+```
+
+Create a new Angular component for videojs-record in `src/app/videojs.record.component.ts`:
 
 ```javascript
 import {
@@ -165,42 +254,13 @@ export class VideoJSRecordComponent implements OnInit, OnDestroy {
 }
 ```
 
-Create `src/app/videojs.record.component.html`:
+Create Angular component template in `src/app/videojs.record.component.html`:
 
 ```html
 <video id="video_{{idx}}" class="video-js vjs-default-skin" playsinline></video>
 ```
 
-Create `src/app/videojs.record.component.css`:
-
-```css
-/* change player background color */
-.video-js video {
-  background-color: #42f489;
-}
-```
-
-Add a `VideoJSRecordComponent` import in `src/app/app.module.ts`:
-
-```javascript
-import { VideoJSRecordComponent } from './videojs.record.component';
-```
-And then add `VideoJSRecordComponent` to the `@NgModule` `declarations`:
-
-```javascript
-@NgModule({
-  bootstrap: [ AppComponent ],
-  declarations: [
-    AppComponent,
-    AboutComponent,
-    HomeComponent,
-    NoContentComponent,
-    XLargeDirective,
-    VideoJSRecordComponent
-  ],
-```
-
-Import the extra required stylesheets in `src/styles.scss`:
+Create Angular component template style in `src/app/videojs.record.component.css`:
 
 ```css
 @import '~video.js/dist/video-js.css';
@@ -209,42 +269,63 @@ videojs.wavesurfer.css is only required when recording audio-only:
 @import '~videojs-wavesurfer/dist/css/videojs.wavesurfer.css';
 */
 @import '~videojs-record/dist/css/videojs.record.css';
-```
 
-And finally, add the component to the template in `src/app/app.component.ts`:
-
-```ts
-<videojs-record [idx]="1"></videojs-record>
-```
-
-Webpack config
---------------
-
-Add a `ProvidePlugin` import at the top of `config/webpack.common.js`,
-e.g. in the `Webpack Plugins` section:
-
-```javascript
-const ProvidePlugin = require('webpack/lib/ProvidePlugin');
-```
-
-And change the `alias` definition in the `resolve` section to:
-
-```javascript
-alias: {
-    videojs: 'video.js',
-    WaveSurfer: 'wavesurfer.js',
-    RecordRTC: 'recordrtc'
+/* change player background color */
+.video-js video {
+  background-color: #42f489;
 }
 ```
 
-Finally, add the `ProvidePlugin` to the `plugins` section at the bottom of the file:
+Create Angular app module in `src/app/app.module.ts`:
 
-```javascript
-plugins: [
-  new ProvidePlugin({
-    videojs: 'video.js/dist/video.cjs.js',
-    RecordRTC: 'recordrtc'
-  }),
+```ts
+import { NgModule } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+
+import { VideoJSRecordComponent } from './videojs.record.component';
+
+@NgModule({
+    imports: [BrowserModule],
+    declarations: [VideoJSRecordComponent],
+    bootstrap: [VideoJSRecordComponent]
+})
+export class AppModule { }
+```
+
+Create Angular polyfills file in `src/polyfills.ts`:
+
+```ts
+import 'core-js/features/reflect';
+import 'zone.js/dist/zone';
+```
+
+Create Angular main file in `src/main.ts`:
+
+```ts
+import './polyfills';
+
+import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
+import { AppModule } from './app/app.module';
+
+platformBrowserDynamic().bootstrapModule(AppModule);
+```
+
+And finally, create the main index HTML file in `src/index.html`:
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <base href="/" />
+    <title>Angular + videojs-record</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+</head>
+<body>
+    <h2>Angular + videojs-record</h2>
+    <videojs-record [idx]="1"></videojs-record>
+</body>
+</html>
 ```
 
 Run example
