@@ -191,6 +191,18 @@ export class VideoJSRecordComponent implements OnInit, OnDestroy {
         volumePanel: false
       },
       plugins: {
+        /*
+        // wavesurfer section is only needed when recording audio-only
+        wavesurfer: {
+            src: 'live',
+            waveColor: '#36393b',
+            progressColor: 'black',
+            debug: true,
+            cursorWidth: 1,
+            msDisplayMax: 20,
+            hideScrollbar: true
+        },
+        */
         // configure videojs-record plugin
         record: {
           audio: false,
