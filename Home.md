@@ -10,7 +10,8 @@ Contents
 
 ### Frameworks
 
-- [[Webpack]] - Using [Webpack](https://webpack.js.org/) and videojs-record
-- [[React]] - Using [React](https://reactjs.org/) and videojs-record
-- [[Angular]] - Using [Angular](https://angular.io/) and videojs-record
-- [[Vue.js]] - Using [Vue.js](https://vuejs.org/) and videojs-record
+- [[Webpack]] - Using [Webpack](https://webpack.js.org/)
+- [[React]] - Using [React](https://reactjs.org/)
+- [[Angular]] - Using [Angular](https://angular.io/)
+- [[Vue.js]] - Using [Vue.js](https://vuejs.org/)
+- [[UmiJS]] - Using [UmiJS](https://umijs.org)
