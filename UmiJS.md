@@ -171,4 +171,4 @@ export default {
 Run
 ---
 
-Now run npm start and visit http://localhost:8000 to try the example application.
+Now run `npm start` and visit http://localhost:8000 to try the example application.
